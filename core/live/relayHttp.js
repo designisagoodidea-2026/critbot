@@ -122,6 +122,17 @@ function recentCorrections(libraryId, n) {
 }
 function sendJson(res, code, obj) { res.writeHead(code, { "Content-Type": "application/json" }); res.end(JSON.stringify(obj)); }
 
+// Per-browser visitor id (cookie), so each visitor sees only the sessions they saved.
+// shortcut: per browser, not per person; real accounts need sign-in.
+function visitorId(req, res) {
+  const m = /(?:^|;\s*)cb_vid=([a-f0-9]{18})(?:;|$)/.exec((req.headers && req.headers.cookie) || "");
+  if (m) return m[1];
+  const id = crypto.randomBytes(9).toString("hex");
+  const secure = req.headers && req.headers["x-forwarded-proto"] === "https" ? "; Secure" : "";
+  res.setHeader("Set-Cookie", `cb_vid=${id}; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax${secure}`);
+  return id;
+}
+
 // Handle one HTTP request: API routes + static. Returns true if handled.
 async function handle(req, res) {
   const url = req.url.split("?")[0];
@@ -235,13 +246,13 @@ async function handle(req, res) {
   }
 
   // Session management + shared (team) crit store. GET list · POST publish · GET :id.
-  if (url === "/api/sessions" && req.method === "GET") return sendJson(res, 200, { sessions: await sessions.list(), config: sessions.config() }), true;
+  if (url === "/api/sessions" && req.method === "GET") return sendJson(res, 200, { sessions: await sessions.list(visitorId(req, res)), config: sessions.config() }), true;
   if (url === "/api/sessions" && req.method === "POST") {
-    try { const body = JSON.parse((await readBody(req)) || "{}"); const out = await sessions.publish(body.record || body); return sendJson(res, 200, Object.assign({ ok: true }, out)), true; }
+    try { const owner = visitorId(req, res); const body = JSON.parse((await readBody(req)) || "{}"); const out = await sessions.publish(body.record || body, owner); return sendJson(res, 200, Object.assign({ ok: true }, out)), true; }
     catch (e) { return sendJson(res, 200, { ok: false, error: String(e.message || e) }), true; }
   }
   if (url.startsWith("/api/sessions/") && req.method === "GET") {
-    const rec = await sessions.get(decodeURIComponent(url.slice("/api/sessions/".length)));
+    const rec = await sessions.get(decodeURIComponent(url.slice("/api/sessions/".length)), visitorId(req, res));
     return sendJson(res, rec ? 200 : 404, rec ? { record: rec } : { error: "not found" }), true;
   }
 

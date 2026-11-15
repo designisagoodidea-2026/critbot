@@ -50,6 +50,22 @@ const check = (n, fn) => { try { fn(); console.log("  ok   " + n); } catch (e) {
   const got = await store.get("live-demo-001");
   check("the published crit round-trips via get", () => assert.ok(got && got.meta.title === "Live demo crit"));
 
+  console.log("\n=== Session store: per-visitor isolation ===");
+  const A = "aaaaaaaaaaaaaaaaaa", B = "bbbbbbbbbbbbbbbbbb";
+  const mine = { meta: { title: "Same title", startedAt: "2026-11-15T10:00:00Z" } };
+  const outA = await store.publish(mine, A);
+  const outB = await store.publish(mine, B);
+  check("same-titled crits from two visitors get different ids", () => assert.notStrictEqual(outA.id, outB.id));
+  const listA = await store.list(A), listB = await store.list(B);
+  check("a visitor sees their own crit", () => assert.ok(listA.some((s) => s.id === outA.id)));
+  check("a visitor does not see another visitor's crit", () => assert.ok(!listA.some((s) => s.id === outB.id)));
+  const peek = await store.get(outB.id, A), own = await store.get(outB.id, B);
+  check("a visitor can't open another visitor's crit by id", () => assert.strictEqual(peek, null));
+  check("the owner can open their crit by id", () => assert.ok(own && own.owner === B));
+  check("seeds stay visible to every visitor", () => assert.ok(listB.some((s) => s.id === "checkout-redesign")));
+  const evil = await store.publish({ id: "../../escape", meta: { title: "x" } }, A);
+  check("a client-sent id can't leave the data dir", () => assert.ok(!evil.id.includes("/") && !evil.id.includes(".")));
+
   console.log("\n--- Team Crits view (as Sarah Chen) ---");
   (await store.list()).forEach((s) =>
     console.log(`  ${s.youAttended ? "•" : "·"} ${s.title} — ${s.team || "?"} · ${s.participants.join(", ")}${s.youAttended ? "" : "  (didn't attend)"}`));

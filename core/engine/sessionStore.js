@@ -119,21 +119,34 @@ async function ghPublish(record) {
 }
 
 // ── unified interface ─────────────────────────────────────────────────────────────
-async function list() {
+// `owner` is the visitor id from the relay's cookie. A session saved by a visitor
+// is visible only to that visitor; seeds and unowned (pre-owner) sessions are visible to all.
+const visible = (env, owner) => !env.record.owner || env.record.owner === owner;
+
+async function list(owner) {
   const map = new Map();
   for (const env of loadSeed()) map.set(env.id, env);
-  for (const env of listLocal()) map.set(env.id, env);
+  for (const env of listLocal()) if (visible(env, owner)) map.set(env.id, env);
   for (const env of await ghList()) map.set(env.id, env); // shared store wins
   return [...map.values()].map(summary)
     .sort((a, b) => String(b.startedAt || "").localeCompare(String(a.startedAt || "")));
 }
-async function get(id) {
+async function get(id, owner) {
   for (const env of await ghList()) if (env.id === id) return env.record;
-  for (const env of listLocal()) if (env.id === id) return env.record;
+  for (const env of listLocal()) if (env.id === id && visible(env, owner)) return env.record;
   for (const env of loadSeed()) if (env.id === id) return env.record;
   return null;
 }
-async function publish(record) {
+async function publish(record, owner) {
+  // The id names the file on disk and comes from the client: keep it to safe characters.
+  const id = envelope(record || {}, "local").id.replace(/[^A-Za-z0-9_-]/g, "-").slice(0, 80);
+  record = Object.assign({}, record, { id });
+  if (owner) {
+    // Suffix the id with the owner so two visitors' same-titled crits never share a file.
+    const tag = "-" + owner.slice(0, 8);
+    record.id = id.endsWith(tag) ? id : id + tag;
+    record.owner = owner;
+  }
   const gh = await ghPublish(record);
   if (gh) return { id: gh.id, target: "github", repo: GH_REPO };
   const env = saveLocal(envelope(record, "local"));
