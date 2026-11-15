@@ -150,7 +150,8 @@ async function publish(record, owner) {
   const gh = await ghPublish(record);
   if (gh) return { id: gh.id, target: "github", repo: GH_REPO };
   const env = saveLocal(envelope(record, "local"));
-  return { id: env.id, target: GH_TOKEN ? "local (github write failed)" : "local (no token — set CRITBOT_GH_TOKEN to share)", repo: GH_REPO };
+  const target = GH_TOKEN ? "local (github write failed)" : owner ? "visible only in this browser" : "local (no token — set CRITBOT_GH_TOKEN to share)";
+  return { id: env.id, target, repo: GH_REPO };
 }
 
 function config() { return { repo: GH_REPO, path: GH_PATH, hasToken: !!GH_TOKEN, sharedReads: !!GH_READ, user: USER }; }

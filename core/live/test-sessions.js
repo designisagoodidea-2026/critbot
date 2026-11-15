@@ -56,6 +56,7 @@ const check = (n, fn) => { try { fn(); console.log("  ok   " + n); } catch (e) {
   const outA = await store.publish(mine, A);
   const outB = await store.publish(mine, B);
   check("same-titled crits from two visitors get different ids", () => assert.notStrictEqual(outA.id, outB.id));
+  check("a visitor's save says it's visible only in this browser", () => assert.strictEqual(outA.target, "visible only in this browser"));
   const listA = await store.list(A), listB = await store.list(B);
   check("a visitor sees their own crit", () => assert.ok(listA.some((s) => s.id === outA.id)));
   check("a visitor does not see another visitor's crit", () => assert.ok(!listA.some((s) => s.id === outB.id)));

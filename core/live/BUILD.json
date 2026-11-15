@@ -1,5 +1,5 @@
 {
-  "deployId": "20261115T194803Z-e191e0",
-  "deployedAt": "2026-11-15T19:48:03Z",
-  "message": "sessions: each visitor sees only the crits they saved"
+  "deployId": "20261115T195009Z-ad949c",
+  "deployedAt": "2026-11-15T19:50:09Z",
+  "message": "sessions: save message says the crit is visible only in this browser"
 }
