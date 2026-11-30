@@ -3,20 +3,22 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Critbot — Live Critique</title>
+<title>Live critique · Critbot</title>
 <style>
   :root { font-family: Inter, -apple-system, system-ui, sans-serif; color: #1a1a1a; }
   body { margin: 0; background: #0f1115; color: #e8eaed; }
+  :focus-visible { outline: 2px solid #6aa3f0; outline-offset: 2px; }
+  button.linkbtn { background: none; border: 0; padding: 0; border-radius: 3px; font-family: inherit; cursor: pointer; }
   .wrap { max-width: 760px; margin: 0 auto; padding: 20px; }
   header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   h1 { font-size: 18px; margin: 0; }
-  .controls { display: flex; gap: 10px; align-items: center; }
+  .controls { display: flex; gap: 8px; align-items: center; }
   select, button { font: inherit; font-size: 13px; border-radius: 8px; border: 1px solid #2a2f3a; background: #1a1d24; color: #e8eaed; padding: 8px 12px; }
   button.rec { background: #e5484d; border-color: #e5484d; color: #fff; cursor: pointer; font-weight: 600; }
   button.rec.on { background: #1a1d24; border-color: #e5484d; color: #e5484d; }
   .status { font-size: 12px; color: #8b93a3; }
-  .panel { background: #161922; border: 1px solid #232838; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
-  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #8b93a3; margin: 0 0 10px; }
+  .panel { background: #161922; border: 1px solid #232838; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #8b93a3; margin: 0 0 12px; }
   .score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
   .score .cell { background: #1a1d24; border: 1px solid #232838; border-radius: 8px; padding: 8px; font-size: 12px; }
   .cell .lbl { color: #c7ccd6; } .cell .note { color: #6f7787; font-size: 11px; margin-top: 4px; }
@@ -27,21 +29,21 @@
   .editlink { font-size: 10px; color: #6f7787; cursor: pointer; }
   .editlink:hover { color: #9aa3b2; }
   .edited { font-size: 9px; color: #46c08a; text-transform: uppercase; letter-spacing: .05em; }
-  .x { cursor: pointer; color: #8b93a3; }
+  .x { cursor: pointer; color: #8b93a3; font-size: inherit; }
   .tagin, .whyin { font-size: 11px; padding: 2px 6px; border-radius: 5px; border: 1px solid #2a2f3a; background: #1a1d24; color: #e8eaed; }
   .tagin { width: 120px; } .whyin { width: 230px; }
   .mini { font-size: 11px; padding: 2px 8px; border-radius: 5px; border: 1px solid #2e7d57; background: #18372b; color: #46c08a; cursor: pointer; }
   .mini-link { font-size: 11px; color: #8b93a3; cursor: pointer; }
-  .speakers { font-size: 11px; color: #8b93a3; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; }
-  .spkchip { display: inline-flex; align-items: center; gap: 5px; }
+  .speakers { font-size: 11px; color: #8b93a3; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+  .spkchip { display: inline-flex; align-items: center; gap: 6px; }
   .consent { font-size: 11px; color: #6f7787; margin: 2px 0 14px; }
-  .upcoming { font-size: 12px; color: #c7ccd6; background: #161922; border: 1px solid #232838; border-radius: 10px; padding: 10px 13px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .upcoming { font-size: 12px; color: #c7ccd6; background: #161922; border: 1px solid #232838; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .upcoming .live { color: #46c08a; font-weight: 600; }
   .upcoming .soon { color: #8b93a3; }
-  .upcoming label { display: inline-flex; align-items: center; gap: 5px; color: #8b93a3; }
-  .joinbtn { font-size: 11px; padding: 3px 10px; border-radius: 6px; border: 1px solid #6aa3f0; background: #1b2c46; color: #6aa3f0; cursor: pointer; }
+  .upcoming label { display: inline-flex; align-items: center; gap: 6px; color: #8b93a3; }
+  .joinbtn { font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid #6aa3f0; background: #1b2c46; color: #6aa3f0; cursor: pointer; }
   .utt .text { font-size: 14px; line-height: 1.4; }
-  .chip { font-size: 10px; padding: 2px 7px; border-radius: 4px; background: #232838; color: #c7ccd6; }
+  .chip { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #232838; color: #c7ccd6; }
   .chip.approval { background: #18372b; color: #46c08a; }
   .chip.suggestion { background: #1b2c46; color: #6aa3f0; }
   .chip.concern { background: #3a2a18; color: #e0a356; }
@@ -50,8 +52,8 @@
   .spk { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
   .ovl { font-size: 9px; text-transform: uppercase; letter-spacing: .05em; color: #8b93a3; border: 1px solid #2a2f3a; border-radius: 3px; padding: 1px 4px; }
   .interim { color: #8b93a3; font-style: italic; min-height: 18px; margin-bottom: 6px; }
-  /* coaching cards — readable, prioritized, severity-accented */
-  .coach .card { display: flex; align-items: flex-start; gap: 10px; background: #1a1d24; border: 1px solid #232838; border-left: 3px solid #6f7787; border-radius: 8px; padding: 11px 13px; margin-bottom: 9px; }
+  /* coaching cards: prioritized; the left edge color is the cue's severity */
+  .coach .card { display: flex; align-items: flex-start; gap: 12px; background: #1a1d24; border: 1px solid #232838; border-left: 3px solid #6f7787; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
   .coach .card.high { border-left-color: #e0a356; }
   .coach .card.med  { border-left-color: #6aa3f0; }
   .coach .card.low  { border-left-color: #46c08a; }
@@ -59,21 +61,21 @@
   .coach .n { font-size: 14px; line-height: 1.5; color: #eef0f3; }
   .coach .count { margin-left: auto; font-size: 11px; color: #8b93a3; white-space: nowrap; }
   .empty { color: #6f7787; font-size: 13px; }
-  .settings .setrow { margin: 10px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  .settings .setrow { margin: 12px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
   .settings .setrow.consent { color: #8b93a3; font-size: 12px; }
 
   /* ── Mobile (phones). Scoped here so the desktop layout above is untouched. ── */
   @media (max-width: 640px) {
     /* Flex column lets us reorder: bring the live transcript onto the first
        screen, above the taller scorecard/coaching panel. */
-    .wrap { display: flex; flex-direction: column; padding: 14px; }
+    .wrap { display: flex; flex-direction: column; padding: 16px; }
     /* Header sticks to the top so Start/Stop + Save crit stay reachable while the
        page is scrolled down to the transcript. Full-bleed (negative margins undo
        the wrap padding) so scrolled content doesn't show through the side gaps. */
     header {
       order: 1; flex-direction: column; align-items: stretch; gap: 10px;
       position: sticky; top: 0; z-index: 10; background: #0f1115;
-      margin: -14px -14px 12px; padding: 12px 14px; border-bottom: 1px solid #232838;
+      margin: -16px -16px 12px; padding: 12px 16px; border-bottom: 1px solid #232838;
     }
     #settings         { order: 2; }
     #upcoming         { order: 3; }
@@ -83,7 +85,7 @@
     h1 { font-size: 22px; }
     .controls { flex-wrap: wrap; gap: 8px; }
     .controls button { flex: 1 1 auto; }     /* buttons fill the row, easy to tap */
-    button, select { padding: 11px 14px; font-size: 14px; }
+    button, select { padding: 12px 16px; font-size: 14px; }
     button.rec { min-width: 96px; }
 
     .panel { padding: 12px; margin-bottom: 12px; }     /* tighten */
@@ -108,10 +110,10 @@
 <body>
 <div class="wrap">
   <header>
-    <div id="titlebar"><h1>Live Critique</h1><div class="status" id="status">idle — press Start and grant mic access</div></div>
+    <div id="titlebar"><h1>Live critique</h1><div class="status" id="status">Press Start and allow microphone access.</div></div>
     <div class="controls">
-      <a href="/live/sessions.html" class="status" style="color:#6aa3f0;text-decoration:none">Team Crits →</a>
-      <button id="settings-btn" title="Settings">⚙ Settings</button>
+      <a href="/live/sessions.html" class="status" style="color:#6aa3f0;text-decoration:none">Team crits</a>
+      <button id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button>
       <button id="save">Save crit</button>
       <button id="rec" class="rec">● Start</button>
     </div>
@@ -120,35 +122,35 @@
   <div id="settings" class="panel settings" style="display:none">
     <h2>Settings</h2>
     <div class="setrow">
-      <label class="status">Critique library (lens):
+      <label class="status">Library
         <select id="library">
           <option value="ux-product-design">UX Product Design</option>
           <option value="marketing-design">Marketing Design</option>
           <option value="hbr-strategy">HBR-Inspired</option>
         </select>
       </label>
-      <a href="/live/libraries.html" class="status" style="color:#6aa3f0;text-decoration:none">Manage libraries →</a>
-      <a href="/live/roster.html" class="status" style="color:#6aa3f0;text-decoration:none">Roster →</a>
+      <a href="/live/libraries.html" class="status" style="color:#6aa3f0;text-decoration:none">Manage libraries</a>
+      <a href="/live/roster.html" class="status" style="color:#6aa3f0;text-decoration:none">Roster</a>
     </div>
     <div class="setrow">
-      <label><input type="checkbox" id="autojoin" onchange="autoJoin=this.checked; renderUpcoming();"> Auto-join when a crit starts</label>
+      <label class="status"><input type="checkbox" id="autojoin" onchange="autoJoin=this.checked; renderUpcoming();"> Auto-join when a crit starts</label>
     </div>
-    <div class="setrow consent">Critbot captures your microphone while recording — make sure participants consent before you start.</div>
+    <div class="setrow consent">Critbot records your microphone. Get everyone's consent before you start.</div>
   </div>
 
   <div id="upcoming" class="upcoming"></div>
 
   <div class="panel panel-quality">
-    <h2>Critique Quality &amp; Coaching</h2>
-    <div class="score" id="score"><div class="empty">Scorecard updates as the crit unfolds.</div></div>
+    <h2>Critique quality</h2>
+    <div class="score" id="score"><div class="empty">No scores yet.</div></div>
     <div class="coach" style="margin-top:16px">
       <h3 style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8b93a3;margin:0 0 8px">Coaching</h3>
-      <div id="coach"><div class="empty">Nudges appear here.</div></div>
+      <div id="coach"><div class="empty">No coaching yet.</div></div>
     </div>
   </div>
 
   <div class="panel panel-transcript">
-    <h2>Live Transcript <span class="chip" id="brain">…</span> <span class="status" id="diar"></span></h2>
+    <h2>Transcript <span class="chip" id="brain">…</span> <span class="status" id="diar"></span></h2>
     <div id="speakers" class="speakers"></div>
     <div id="transcript"><div class="empty">No speech yet.</div></div>
     <div class="interim" id="interim"></div>
@@ -212,7 +214,7 @@ detectLLM();
 async function loadLibrary(id) {
   libraryId = id;
   library = await (await fetch("/rubric-libraries/" + id + ".json")).json();
-  $("diar").textContent = "· lens: " + library.name;
+  $("diar").textContent = library.name;
   llmScore = null;
   rerender();
 }
@@ -234,9 +236,9 @@ function renderSpeakers() {
     if (editingSpeakerId === id) {
       return `<span class="spkchip">${dot}<input id="spk-name" class="tagin" value="${nameFor(id)}"/>` +
         ` <button class="mini" onclick="speakerDone(${id})">save</button>` +
-        ` <a class="mini-link" onclick="speakerCancel()">cancel</a></span>`;
+        ` <button class="linkbtn mini-link" onclick="speakerCancel()">cancel</button></span>`;
     }
-    return `<span class="spkchip">${dot}${nameFor(id)} <a class="editlink" onclick="speakerEdit(${id})">rename</a></span>`;
+    return `<span class="spkchip">${dot}${nameFor(id)} <button class="linkbtn editlink" onclick="speakerEdit(${id})">rename</button></span>`;
   }).join("");
 }
 function speakerEdit(id) { editingSpeakerId = id; renderSpeakers(); const e = $("spk-name"); if (e) { e.focus(); e.select(); } }
@@ -320,7 +322,7 @@ function rerender() {
 
   // scorecard
   const sc = $("score");
-  sc.innerHTML = scorecard.length ? "" : '<div class="empty">Scorecard updates as the crit unfolds.</div>';
+  sc.innerHTML = scorecard.length ? "" : '<div class="empty">No scores yet.</div>';
   scorecard.forEach((s) => {
     const d = document.createElement("div");
     d.className = "cell" + (s.met ? " met" : "");
@@ -349,7 +351,7 @@ function rerender() {
 
   // coaching — a few readable, prioritized cards
   const co = $("coach");
-  co.innerHTML = coaching.length ? "" : '<div class="empty">No coaching cues yet — the room is on track.</div>';
+  co.innerHTML = coaching.length ? "" : '<div class="empty">No coaching yet.</div>';
   coaching.forEach((c) => co.insertAdjacentHTML("beforeend",
     `<div class="card ${c.severity}"><div class="body"><div class="k">${c.kind}</div><div class="n">${c.nudge}</div></div>` +
     (c.count > 1 ? `<span class="count">×${c.count}</span>` : "") + `</div>`));
@@ -389,15 +391,15 @@ async function connectWS() {
   ws.onopen = () => { reconnectAttempts = 0; };
   ws.onclose = (ev) => {
     if (on && !userStopped) scheduleReconnect();      // network blip → retry
-    else if (on) setStatus("connection closed (code " + ev.code + ")");
+    else if (on) setStatus("Connection closed (code " + ev.code + ").");
   };
-  ws.onerror = () => { if (!on) setStatus("connection error — is the relay running on this port?"); };
+  ws.onerror = () => { if (!on) setStatus("Connection error. Is the relay running on this port?"); };
 }
 function scheduleReconnect() {
-  if (reconnectAttempts >= MAX_RECONNECT) { setStatus("lost connection — couldn't reconnect. Press Stop, then Start."); return; }
+  if (reconnectAttempts >= MAX_RECONNECT) { setStatus("Lost connection. Press Stop, then Start."); return; }
   reconnectAttempts++;
   const delay = Math.min(8000, 1000 * Math.pow(2, reconnectAttempts - 1));
-  setStatus("connection dropped — reconnecting (try " + reconnectAttempts + ")…");
+  setStatus("Connection dropped. Reconnecting (try " + reconnectAttempts + ")…");
   setTimeout(() => { if (on && !userStopped) connectWS(); }, delay); // mic keeps running; audio resumes when the socket reopens
 }
 
@@ -405,8 +407,8 @@ function handleWsMessage(ev) {
  try {
   let msg; try { msg = JSON.parse(ev.data); } catch { return; }
   if (msg.type === "status") {
-    if (msg.state === "ready") { gotReady = true; llmOn = !!msg.llm; detectLLM(); setStatus((reconnectAttempts ? "reconnected · " : "") + "listening… " + (llmOn ? "(AI Enhanced)" : "(heuristic)")); }
-    else setStatus("ASR error: " + (msg.message || msg.state));
+    if (msg.state === "ready") { gotReady = true; llmOn = !!msg.llm; detectLLM(); setStatus((reconnectAttempts ? "Reconnected. " : "") + "Listening…"); }
+    else setStatus("Transcription error: " + (msg.message || msg.state));
     return;
   }
   if (!msg.channel) return; // not a Results message
@@ -431,13 +433,13 @@ function handleWsMessage(ev) {
     const live = grouped.utterances.map((u) => u.text).join(" ");
     $("interim").textContent = ((pending && pending.text) ? pending.text + " " : "") + live;
   }
- } catch (err) { console.error("[critbot] render error:", err); setStatus("render error: " + err.message); }
+ } catch (err) { console.error("[critbot] render error:", err); setStatus("Render error: " + err.message); }
 }
 
 function sendAudio(float32, sr) {
   if (!ws || ws.readyState !== WebSocket.OPEN) return;
   ws.send(downsampleTo16k(float32, sr).buffer);
-  if (++framesSent === 1) { console.log("[critbot] audio flowing"); setStatus("listening — mic live ✓" + (llmOn ? " · AI Enhanced" : "")); }
+  if (++framesSent === 1) { console.log("[critbot] audio flowing"); setStatus("Listening"); }
 }
 
 // Modern AudioWorklet capture (off the main thread), with a ScriptProcessor
@@ -495,16 +497,16 @@ async function start() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true });
   } catch (e) {
-    setStatus("mic blocked (" + e.name + ") — allow the microphone for localhost in the address bar");
+    setStatus("Microphone blocked (" + e.name + "). Allow it from the address bar, then press Start.");
     throw e;
   }
   const state = await startAudio();
-  setStatus(state === "running" ? "connecting…" : "audio " + state + " — press Start again to enable audio");
+  setStatus(state === "running" ? "Connecting…" : "Audio " + state + ". Press Start again.");
 
   setTimeout(() => {  // watchdog: name the failing leg
     if (!on) return;
-    if (framesSent === 0) setStatus("no audio captured — check the OS mic input device & site mic permission");
-    else if (!gotReady) setStatus("audio is flowing but the ASR didn't acknowledge — check the Deepgram key/credits");
+    if (framesSent === 0) setStatus("No audio captured. Check your microphone input and this site's microphone permission.");
+    else if (!gotReady) setStatus("Audio is flowing but Deepgram didn't respond. Check the Deepgram key and credits.");
   }, 5000);
 }
 
@@ -521,7 +523,7 @@ function stop() {
     setTimeout(flushPending, 1200);  // commit the last sentence (incl. Deepgram's post-stop flush)
     setTimeout(() => { if (s && s.readyState === WebSocket.OPEN) s.close(); }, 1500);
   } else { flushPending(); }
-  setStatus("stopped");
+  setStatus("Stopped");
   processor = source = stream = audioCtx = workletNode = null;
 }
 
@@ -532,14 +534,14 @@ function chipArea(i, cls, corrected) {
   if (editingIndex !== i) {
     return `<span class="chip ${cls}">${cls}</span>` +
       (corrected ? ` <span class="edited">edited</span>` : "") +
-      ` <a class="editlink" onclick="critEdit(${i})">edit</a>`;
+      ` <button class="linkbtn editlink" onclick="critEdit(${i})">edit</button>`;
   }
   // edit mode: the suggested tag as a deletable chip + an EMPTY new-tag input
-  return `<span class="chip ${cls}" id="sugchip">${cls} <a class="x" onclick="critClearTag()" title="delete this tag">✕</a></span>` +
-    ` <input id="edit-tag" class="tagin" placeholder="new tag"/>` +
+  return `<span class="chip ${cls}" id="sugchip">${cls} <button class="linkbtn x" onclick="critClearTag()" title="Delete this tag" aria-label="Delete this tag">✕</button></span>` +
+    ` <input id="edit-tag" class="tagin" placeholder="new tag" aria-label="New tag"/>` +
     ` <button class="mini" onclick="critDone(${i})">done</button>` +
-    ` <a class="mini-link" onclick="critCancel()">cancel</a>` +
-    ` <input id="edit-why" class="whyin" placeholder="why this tag? (optional — improves Critbot)"/>`;
+    ` <button class="linkbtn mini-link" onclick="critCancel()">cancel</button>` +
+    ` <input id="edit-why" class="whyin" placeholder="Why this tag? (optional)" aria-label="Why this tag"/>`;
 }
 function critEdit(i) { editingIndex = i; rerender(); const e = $("edit-tag"); if (e) e.focus(); }
 function critCancel() { editingIndex = -1; rerender(); }
@@ -547,13 +549,13 @@ function critCancel() { editingIndex = -1; rerender(); }
 function critClearTag() { const c = $("sugchip"); if (c) c.remove(); const e = $("edit-tag"); if (e) e.focus(); }
 async function critDone(i) {
   const newTag = (($("edit-tag") && $("edit-tag").value) || "").trim().toLowerCase();
-  if (!newTag) { setStatus("type a tag or cancel"); return; }
+  if (!newTag) { setStatus("Type a tag, or cancel."); return; }
   const why = (($("edit-why") && $("edit-why").value) || "").trim();
   const u = lastView[i] || finals[i] || {};
   const oldTag = (lastView[i] && lastView[i].classification) || null;
   classificationOverrides[i] = newTag;
   editingIndex = -1; rerender();
-  setStatus(`tag → ${newTag} · Critbot will adapt${why ? " (rationale saved)" : ""}`);
+  setStatus(`Tag changed to ${newTag}.`);
   try {
     await fetch("/api/correct", { method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ text: u.text, fromTag: oldTag, toTag: newTag, rationale: why, libraryId }) });
@@ -590,17 +592,17 @@ async function buildCritRecord() {
 // grab a .json from the crit's page in Team Crits if you need one (e.g. to load
 // into the Figma plugin). downloadFile() stays available for that.
 async function saveCrit() {
-  if (!lastView.length) { setStatus("nothing to save yet — run a crit first"); return; }
-  setStatus("saving crit…");
+  if (!lastView.length) { setStatus("Nothing to save yet. Start a crit first."); return; }
+  setStatus("Saving crit…");
   const r = await buildCritRecord();
-  if (!r || !r.record) { setStatus("save failed — is the relay running?"); return; }
+  if (!r || !r.record) { setStatus("Save failed. Is the relay running?"); return; }
   let out; try { out = await (await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ record: r.record }) })).json(); } catch (e) { out = null; }
   const n = (r.record.actionItems || []).length;
-  if (out && out.ok) setStatus(`saved to Team Crits · ${n} action item${n === 1 ? "" : "s"} · ${out.target}`);
-  else setStatus(`save failed${out && out.error ? ": " + out.error : ""}`);
+  if (out && out.ok) setStatus(`Saved to Team crits with ${n} action item${n === 1 ? "" : "s"}.`);
+  else setStatus(`Save failed${out && out.error ? ": " + out.error : "."}`);
 }
 $("save").onclick = saveCrit;
-$("settings-btn").onclick = () => { const s = $("settings"); s.style.display = s.style.display === "none" ? "block" : "none"; };
+$("settings-btn").onclick = () => { const s = $("settings"), open = s.style.display === "none"; s.style.display = open ? "block" : "none"; $("settings-btn").setAttribute("aria-expanded", open); };
 
 /* ═══════════ CALENDAR / AUTO-JOIN (M6) ═══════════ */
 // Calendar awareness: surface the live/next crit, and (opt-in) auto-arm capture
@@ -621,7 +623,7 @@ function renderUpcoming() {
   let html = "";
   if (live) {
     html += `<span class="live">● Live: ${live.title}</span> <span class="soon">${(live.attendees || []).length} invited</span>`;
-    if (on && activeEvent && activeEvent.id === live.id) html += ` <span class="soon">· joined</span>`;
+    if (on && activeEvent && activeEvent.id === live.id) html += ` <span class="soon">Joined</span>`;
     else if (!on) html += ` <button class="joinbtn" onclick="joinLive()">Join now</button>`;
   } else if (next) {
     html += `<span class="soon">Next crit: ${next.title} at ${fmtClock(next.start)} (in ${next.startsInMin} min)</span>`;
@@ -669,7 +671,7 @@ $("rec").onclick = async () => {
           window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
         }, 80);
       }
-    } catch (e) { setStatus("mic error: " + e.message); on = false; $("rec").classList.remove("on"); $("rec").textContent = "● Start"; document.body.classList.remove("recording"); }
+    } catch (e) { setStatus("Microphone error: " + e.message); on = false; $("rec").classList.remove("on"); $("rec").textContent = "● Start"; document.body.classList.remove("recording"); }
   } else { stop(); renderUpcoming(); }
 };
 </script>

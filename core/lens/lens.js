@@ -221,7 +221,7 @@ function scoreCard(profile, ctx) {
         break;
       case "engagement":
         met = ctx.speakers.size >= 3;
-        note = `${ctx.speakers.size} participants`;
+        note = `${ctx.speakers.size} participant${ctx.speakers.size === 1 ? "" : "s"}`;
         break;
       case "evidence-based":
         met = ctx.signalsSeen.has("evidence");
