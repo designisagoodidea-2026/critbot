@@ -33,3 +33,6 @@ crit-records/
 .corrections.json
 # .roster.json — M7 relationship/org data (real people & roles)
 .roster.json
+
+# Local git worktrees (scripts/deploy.sh syncs this folder; never ship them)
+.worktrees/

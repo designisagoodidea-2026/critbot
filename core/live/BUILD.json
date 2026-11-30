@@ -1,5 +1,5 @@
 {
-  "deployId": "20261130T211207Z-f5c75f",
-  "deployedAt": "2026-11-30T21:12:07Z",
-  "message": "UI pass: plainer copy, keyboard-reachable controls, one palette (critbot-2026#1)"
+  "deployId": "20261130T211520Z-4e5b57",
+  "deployedAt": "2026-11-30T21:15:20Z",
+  "message": "Ignore .worktrees/; drop the stray worktree entry (critbot-2026#2)"
 }
