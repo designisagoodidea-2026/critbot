@@ -1,5 +1,5 @@
 {
-  "deployId": "20261201T001400Z-ab5ff6",
-  "deployedAt": "2026-12-01T00:14:00Z",
-  "message": "Fix speaker from transcript; Team crits shows crit happening now (critbot-2026#4, #5)"
+  "deployId": "20261201T002537Z-3f11f8",
+  "deployedAt": "2026-12-01T00:25:37Z",
+  "message": "Join opens the sample crit for the sample calendar (critbot-2026#6)"
 }

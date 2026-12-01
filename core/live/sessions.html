@@ -113,17 +113,18 @@
   }
 
   // A calendar crit happening right now sits above the list; Join opens its room.
-  let NOW = null;
+  let NOW = null, NOW_SAMPLE = false;
   async function loadNow() {
-    const crits = (await fetch("/api/events").then((r) => r.json()).catch(() => ({}))).crits || [];
-    NOW = crits.find((e) => e.status === "live") || null;
+    const ev = await fetch("/api/events").then((r) => r.json()).catch(() => ({}));
+    NOW = (ev.crits || []).find((e) => e.status === "live") || null;
+    NOW_SAMPLE = ev.provider === "synthetic"; // the sample calendar's crit opens the sample crit room
     render();
   }
   function clock(iso) { try { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (_) { return ""; } }
   function nowRow() {
     if (!NOW) return "";
     const who = (NOW.attendees || []).map((a) => (a && (a.name || a.email)) || String(a)).join(", ");
-    return `<a class="crit now" href="/live/" aria-label="Join ${cleanTitle(NOW.title)}, happening now">
+    return `<a class="crit now" href="${NOW_SAMPLE ? "/live/?demo" : "/live/"}" aria-label="Join ${cleanTitle(NOW.title)}, happening now">
       <span class="d"><span class="live">Now</span></span>
       <span><span class="title">${cleanTitle(NOW.title)}</span><span class="meta" style="display:block">${clock(NOW.start)} to ${clock(NOW.end)} · ${who}</span></span>
       <span></span>
