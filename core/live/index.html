@@ -129,6 +129,8 @@
   /* Shared-room attribution: Critbot's guess, confirmed with one tap */
   .who.guess { color: var(--ink-2); }
   .room-tag { font-size: var(--t-xs); color: var(--ink-3); }
+  .who-btn { display: inline-flex; align-items: baseline; gap: 8px; background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; border-radius: 4px; }
+  .who-btn:hover .who, .who-btn[aria-expanded="true"] .who { text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
   .attr { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 8px; background: var(--sunk); }
   .attr .q { flex-basis: 100%; font-size: var(--t-xs); color: var(--ink-2); }
   .namechip { height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font: inherit; font-size: var(--t-xs); font-weight: 500; cursor: pointer; color: var(--ink); }
@@ -403,12 +405,12 @@ function rerender() {
     const sid = finals[i] && finals[i].speakerId;
     el.innerHTML =
       (isGuess(sid) ? `<span class="av unsure" aria-hidden="true">?</span>` : avatar(sid, u.speaker)) +
-      `<div><div class="line1">${whoHtml(sid, u.speaker)}<span class="t">${u.t}</span>` +
+      `<div><div class="line1"><button class="who-btn" onclick="whoEdit(${i})" aria-expanded="${whoEditing === i}" title="Change who said this">${whoHtml(sid, u.speaker)}</button><span class="t">${u.t}</span>` +
       (finals[i] && finals[i].overlap ? `<span class="t">overlap</span>` : "") + `</div>` +
       `<div class="text">${u.text}</div></div>` +
       `<span class="tag">` + chipArea(i, cls, u.corrected) + `</span>` +
       (editingIndex === i ? `<div class="edit">${editControls(i)}</div>` : "") +
-      (isGuess(sid) && firstOfVoice(i) ? attrHtml(sid) : "");
+      (whoEditing === i ? whoChooserHtml(i, sid) : isGuess(sid) && firstOfVoice(i) ? attrHtml(sid) : "");
     tr.appendChild(el);
   }
   // keep the newest in view, unless editing or reading further down
@@ -769,6 +771,30 @@ function attrHtml(id) {
   const v = roomVoice[id];
   return `<div class="attr"><span class="q">Who is this? Critbot guesses ${v.guess} (${v.conf}).</span>${chipsHtml(id)}</div>`;
 }
+// Fixing who said a comment: click the name on any comment. Pick the person
+// for this one comment, or undo the name given to a shared-room voice.
+let whoEditing = -1;
+function whoEdit(i) { whoEditing = whoEditing === i ? -1 : i; rerender(); }
+function knownSpeakers() {
+  const ids = sample ? PEOPLE.map((p) => p.id).concat(Object.keys(roomVoice).map(Number))
+    : [...new Set(finals.map((u) => u.speakerId).filter((v) => v != null))];
+  return ids.map((id) => ({ id, label: roomVoice[id] && !roomVoice[id].confirmed
+    ? `${roomVoice[id].room}, voice ${"ABC"[Object.keys(roomVoice).map(Number).filter((v) => roomVoice[v].room === roomVoice[id].room).indexOf(id)]}`
+    : nameFor(id) }));
+}
+function whoChooserHtml(i, sid) {
+  const v = roomVoice[sid];
+  return `<div class="attr"><span class="q">Who said this?</span>` +
+    knownSpeakers().map((p) => `<button class="namechip${p.id === sid ? " likely" : ""}" onclick="reassign(${i}, ${p.id})">${p.label}</button>`).join("") +
+    (v && v.confirmed ? `<button class="textbtn" onclick="whoEditing=-1; unattributeVoice(${sid})">Undo ${speakerNames[sid]} for this voice</button>` : "") +
+    `<button class="textbtn" onclick="whoEdit(${i})">Cancel</button></div>`;
+}
+function reassign(i, id) {
+  finals[i].speakerId = id; finals[i].speaker = nameFor(id); whoEditing = -1;
+  rerender();
+  if (!on) autoSave();
+}
+
 // A mistaken pick goes back to Critbot's guess.
 function unattributeVoice(id) {
   delete speakerNames[id]; roomVoice[id].confirmed = false;

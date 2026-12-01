@@ -1,5 +1,5 @@
 {
-  "deployId": "20261201T000933Z-5608dd",
-  "deployedAt": "2026-12-01T00:09:33Z",
-  "message": "Crit room redesign, Team crits as home (critbot-2026#3)"
+  "deployId": "20261201T001400Z-ab5ff6",
+  "deployedAt": "2026-12-01T00:14:00Z",
+  "message": "Fix speaker from transcript; Team crits shows crit happening now (critbot-2026#4, #5)"
 }

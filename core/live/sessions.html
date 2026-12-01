@@ -24,6 +24,15 @@
   .crit .meta { font-size: var(--t-xs); color: var(--ink-2); margin-top: 4px; }
   .crit .q, .crit .n { font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
   .crit .q.full { font-weight: 700; color: var(--k-approval); }
+  /* The crit happening now: a green pill with a dot (the calendar says it is on; nobody is recording yet) */
+  .crit.now { text-decoration: none; background: var(--k-approval-bg); border-radius: 8px; align-items: center; }
+  .crit.now:hover { background: var(--k-approval-bg); filter: brightness(.98); }
+  .crit.now + .crit { border-top: 0; }
+  .crit .live { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; background: var(--panel); color: var(--k-approval); font-size: var(--t-xs); font-weight: 700; }
+  .crit .live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  @media (prefers-reduced-motion: no-preference) { .crit .live::before { animation: nowpulse 2s ease-in-out infinite; } }
+  @keyframes nowpulse { 50% { opacity: .35; } }
+  .crit.now .n { justify-self: end; }
   .listhead { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5rem 6.5rem; column-gap: 16px; font-size: var(--t-xs); color: var(--ink-2); padding: 0 8px 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
   .listpanel { padding-top: 14px; }
   @media (max-width: 640px) {
@@ -100,13 +109,33 @@
     ALL = data.sessions || []; cfg = data.config || {};
     $("sub").textContent = cfg.user ? "as " + cfg.user : "";
     render();
+    loadNow();
+  }
+
+  // A calendar crit happening right now sits above the list; Join opens its room.
+  let NOW = null;
+  async function loadNow() {
+    const crits = (await fetch("/api/events").then((r) => r.json()).catch(() => ({}))).crits || [];
+    NOW = crits.find((e) => e.status === "live") || null;
+    render();
+  }
+  function clock(iso) { try { return new Date(iso).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); } catch (_) { return ""; } }
+  function nowRow() {
+    if (!NOW) return "";
+    const who = (NOW.attendees || []).map((a) => (a && (a.name || a.email)) || String(a)).join(", ");
+    return `<a class="crit now" href="/live/" aria-label="Join ${cleanTitle(NOW.title)}, happening now">
+      <span class="d"><span class="live">Now</span></span>
+      <span><span class="title">${cleanTitle(NOW.title)}</span><span class="meta" style="display:block">${clock(NOW.start)} to ${clock(NOW.end)} · ${who}</span></span>
+      <span></span>
+      <span class="n"><span class="btn small primary">Join</span></span>
+    </a>`;
   }
 
   function render() {
     const rows = ALL.filter((s) => filter === "all" || s.youAttended);
     $("count").textContent = rows.length + " of " + ALL.length + " crit" + (ALL.length === 1 ? "" : "s");
-    if (!rows.length) { $("list").innerHTML = '<div class="empty">No crits in this view yet.</div>'; return; }
-    $("list").innerHTML = rows.map((s) => {
+    if (!rows.length) { $("list").innerHTML = nowRow() + '<div class="empty">No crits in this view yet.</div>'; return; }
+    $("list").innerHTML = nowRow() + rows.map((s) => {
       const q = s.quality ? `${s.quality.met}/${s.quality.of}` : "";
       const full = s.quality && s.quality.met === s.quality.of;
       const details = [s.team, s.lens, s.participants.join(", "), s.youAttended ? "" : "You didn't attend"].filter(Boolean).join(" · ");
@@ -117,7 +146,7 @@
         <span class="n">${s.actionItems} item${s.actionItems === 1 ? "" : "s"}</span>
       </button>`;
     }).join("");
-    [...document.querySelectorAll(".crit")].forEach((el) => el.onclick = () => openRecord(el.getAttribute("data-id")));
+    [...document.querySelectorAll("button.crit")].forEach((el) => el.onclick = () => openRecord(el.getAttribute("data-id")));
   }
 
   async function openRecord(id) {
