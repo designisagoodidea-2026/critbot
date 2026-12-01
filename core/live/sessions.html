@@ -4,69 +4,89 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Team crits · Critbot</title>
+<link rel="stylesheet" href="/live/critbot.css?v=1" />
 <style>
-  :root { font-family: Inter, -apple-system, system-ui, sans-serif; }
-  body { margin: 0; background: #0f1115; color: #e8eaed; }
-  :focus-visible { outline: 2px solid #6aa3f0; outline-offset: 2px; }
-  button.linkbtn { background: none; border: 0; padding: 0; border-radius: 3px; font-family: inherit; cursor: pointer; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 24px 20px 64px; }
-  header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
-  h1 { font-size: 20px; margin: 0; }
-  .sub { color: #8b93a3; font-size: 13px; }
-  a { color: #6aa3f0; text-decoration: none; }
-  .bar { display: flex; align-items: center; gap: 12px; margin: 16px 0; font-size: 13px; }
-  .seg { display: inline-flex; border: 1px solid #2a2f3a; border-radius: 8px; overflow: hidden; }
-  .seg button { background: #161922; color: #c7ccd6; border: 0; padding: 6px 12px; cursor: pointer; font-size: 12px; }
-  .seg button.on { background: #6aa3f0; color: #0f1115; }
-  .card { display: block; width: 100%; text-align: left; background: #161922; border: 1px solid #232838; border-radius: 12px; padding: 16px; margin-bottom: 12px; cursor: pointer; color: inherit; }
-  .card:hover { border-color: #6aa3f0; }
-  .row1 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-  .title { font-size: 15px; font-weight: 600; }
-  .pill { font-size: 10px; padding: 2px 6px; border-radius: 999px; background: #222836; color: #aab2c0; }
-  .pill.team { background: #1c2b22; color: #7fd0a3; }
-  .pill.lens { background: #1d2436; color: #6aa3f0; }
-  .pill.miss { background: #2b1f24; color: #e08aa0; }
-  .pill.good { background: #14271c; color: #6fd29a; }
-  .meta { color: #8b93a3; font-size: 12px; margin-top: 6px; }
-  #detail { margin-top: 8px; }
-  .back { font-size: 13px; color: #6aa3f0; margin-bottom: 12px; }
-  .panel { background: #161922; border: 1px solid #232838; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-  .panel h2 { font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: #8b93a3; margin: 0 0 12px; }
-  .sc { font-size: 13px; margin: 4px 0; }
-  .sc .dot { color: #6f7787; } .sc.met .dot { color: #46c08a; }
-  .ai { font-size: 13px; margin: 8px 0; }
-  .tx { font-size: 13px; margin: 4px 0; color: #c7ccd6; }
-  .tx .who { color: #6aa3f0; }
-  .empty { color: #6f7787; font-size: 13px; }
+  .newcrit[hidden] { display: none; }
+  .ncform { display: grid; gap: 14px; max-width: 520px; }
+  .ncform label.block { display: grid; gap: 6px; }
+  .ncform select, .ncform input[type="url"] { width: 100%; }
+  .ncform .opt { color: var(--ink-3); font-size: var(--t-xs); margin-left: 6px; }
+  .ncbar { display: flex; align-items: center; gap: 12px; }
+  #ncCal { margin: -4px 0 14px; }
+  .filters { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 12px; }
+
+  /* Crit list: date | title and details | quality | items */
+  .crit { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5rem 6.5rem; column-gap: 16px; align-items: baseline; width: 100%; text-align: left; background: none; border: 0; padding: 12px 8px; cursor: pointer; color: inherit; font: inherit; }
+  .crit + .crit { border-top: 1px solid var(--border); }
+  .crit:hover { background: var(--sunk); }
+  .crit .d { font-size: var(--t-sm); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .crit .title { font-size: var(--t-md); font-weight: 700; }
+  .crit .meta { font-size: var(--t-xs); color: var(--ink-2); margin-top: 4px; }
+  .crit .q, .crit .n { font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+  .crit .q.full { font-weight: 700; color: var(--k-approval); }
+  .listhead { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 5rem 6.5rem; column-gap: 16px; font-size: var(--t-xs); color: var(--ink-2); padding: 0 8px 8px; border-bottom: 1px solid var(--border); margin-bottom: 4px; }
+  .listpanel { padding-top: 14px; }
+  @media (max-width: 640px) {
+    .crit, .listhead { grid-template-columns: 3.5rem minmax(0, 1fr); }
+    .listhead > :nth-child(n+3) { display: none; }
+    .crit .q, .crit .n { grid-column: 2; font-size: var(--t-xs); color: var(--ink-2); margin-top: 2px; }
+  }
+
+  .detailbar { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .detailmeta { font-size: var(--t-sm); color: var(--ink-2); margin: 8px 0 20px; line-height: 1.5; }
+  .sc { display: flex; gap: 12px; padding: 10px 0; font-size: var(--t-sm); }
+  .sc + .sc, .ai + .ai { border-top: 1px solid var(--border); }
+  .sc:not(.met) b { font-weight: 400; color: var(--ink-2); }
+  .ai { display: grid; grid-template-columns: 7rem minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 10px 0; font-size: var(--t-sm); line-height: 1.45; }
+  .ai .kind { justify-self: start; }
+  .ai .note { display: block; font-size: var(--t-xs); color: var(--ink-2); margin-top: 2px; }
+  @media (max-width: 640px) { .ai { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>Team crits</h1>
-    <span class="sub" id="sub"></span>
-    <span style="margin-left:auto"><a href="/live/">← Live critique</a></span>
-  </header>
+<header class="topbar-wrap"><div class="topbar">
+  <a class="wordmark" href="/live/sessions.html">Critbot</a>
+  <nav class="nav" aria-label="Critbot">
+    <a href="/live/sessions.html" aria-current="page">Team crits</a>
+    <a href="/live/libraries.html">Libraries</a>
+    <a href="/live/roster.html">Roster</a>
+  </nav>
+</div></header>
 
+<main class="page">
   <div id="list-view">
-    <div class="bar">
-      <span class="seg">
-        <button id="f-all" class="on">All crits</button>
-        <button id="f-mine">Crits I was in</button>
+    <div class="pagehead"><div><h1>Team crits</h1><div class="status" id="sub"></div></div>
+      <button class="btn primary" id="newBtn" aria-expanded="false" aria-controls="newcrit">Start new crit</button></div>
+
+    <section class="section newcrit" id="newcrit" hidden aria-labelledby="nc-h">
+      <div class="sechead"><h2 id="nc-h">New crit</h2></div>
+      <p class="status" id="ncCal" hidden></p>
+      <form id="ncForm" class="ncform">
+        <label class="block">Library <select id="ncLib" required></select></label>
+        <label class="block"><span>Figma link <span class="opt">optional</span></span><input id="ncDesign" type="url" placeholder="https://www.figma.com/design/…" /></label>
+        <label class="inline"><input type="checkbox" id="ncAuto" /> Start recording automatically when a calendar crit begins</label>
+        <div class="ncbar"><button class="btn primary" type="submit">Open crit room</button><button class="textbtn" type="button" id="ncCancel">Cancel</button></div>
+      </form>
+    </section>
+    <div class="filters">
+      <span class="seg" role="group" aria-label="Filter crits">
+        <button id="f-all" aria-pressed="true">All crits</button>
+        <button id="f-mine" aria-pressed="false">Crits I was in</button>
       </span>
-      <span class="sub" id="count"></span>
+      <span class="status num" id="count"></span>
     </div>
-    <div id="list"><div class="empty">Loading…</div></div>
+    <div class="section listpanel">
+      <div class="listhead" aria-hidden="true"><span>Date</span><span>Crit</span><span>Quality</span><span>Action items</span></div>
+      <div id="list"><div class="empty">Loading…</div></div>
+    </div>
   </div>
 
   <div id="detail" style="display:none"></div>
-</div>
-
+</main>
 <script>
   const $ = (id) => document.getElementById(id);
   let ALL = [], filter = "all", cfg = {};
 
-  function pill(text, cls) { return `<span class="pill ${cls || ""}">${text}</span>`; }
   function date(s) { try { return new Date(s).toLocaleDateString([], { month: "short", day: "numeric" }); } catch (_) { return ""; } }
   function downloadJson(rec) {
     const blob = new Blob([JSON.stringify(rec, null, 2)], { type: "application/json" });
@@ -87,40 +107,75 @@
     $("count").textContent = rows.length + " of " + ALL.length + " crit" + (ALL.length === 1 ? "" : "s");
     if (!rows.length) { $("list").innerHTML = '<div class="empty">No crits in this view yet.</div>'; return; }
     $("list").innerHTML = rows.map((s) => {
-      const q = s.quality ? pill(s.quality.met + "/" + s.quality.of + " quality", s.quality.met === s.quality.of ? "good" : "") : "";
-      const mine = s.youAttended ? "" : pill("you didn't attend", "miss");
-      return `<button class="card" data-id="${s.id}">
-        <div class="row1"><span class="title">${s.title}</span>${s.team ? pill(s.team, "team") : ""}${s.lens ? pill(s.lens, "lens") : ""}${q}${mine}</div>
-        <div class="meta">${date(s.startedAt)} · ${s.participants.join(", ")} · ${s.actionItems} action item${s.actionItems === 1 ? "" : "s"}</div>
+      const q = s.quality ? `${s.quality.met}/${s.quality.of}` : "";
+      const full = s.quality && s.quality.met === s.quality.of;
+      const details = [s.team, s.lens, s.participants.join(", "), s.youAttended ? "" : "You didn't attend"].filter(Boolean).join(" · ");
+      return `<button class="crit" data-id="${s.id}">
+        <span class="d">${date(s.startedAt)}</span>
+        <span><span class="title">${cleanTitle(s.title)}</span><span class="meta" style="display:block">${details}</span></span>
+        <span class="q${full ? " full" : ""}">${q}${q ? '<span class="sr"> quality criteria met</span>' : ""}</span>
+        <span class="n">${s.actionItems} item${s.actionItems === 1 ? "" : "s"}</span>
       </button>`;
     }).join("");
-    [...document.querySelectorAll(".card")].forEach((el) => el.onclick = () => openRecord(el.getAttribute("data-id")));
+    [...document.querySelectorAll(".crit")].forEach((el) => el.onclick = () => openRecord(el.getAttribute("data-id")));
   }
 
   async function openRecord(id) {
     let data; try { data = await (await fetch("/api/sessions/" + encodeURIComponent(id))).json(); } catch (e) { return; }
     const r = data.record; if (!r) return;
     const m = r.meta || {};
-    const sc = (r.scorecard || []).map((s) => `<div class="sc${s.met ? " met" : ""}"><span class="dot">${s.met ? "●" : "○"}</span> <b>${s.label}</b>${s.note ? ": " + s.note : ""}</div>`).join("") || '<div class="empty">No scorecard.</div>';
-    const ai = (r.actionItems || []).map((a) => `<div class="ai"><b>${a.type}</b>: ${a.content}${a.rubricTag ? ` <span class="sub">(${a.rubricTag})</span>` : ""}</div>`).join("") || '<div class="empty">No action items.</div>';
-    const tx = (r.transcript || []).map((u) => `<div class="tx"><span class="who">${u.speaker}</span> <span class="sub">${u.t}</span> ${u.text}${u.classification ? ` <span class="sub">[${u.classification}]</span>` : ""}</div>`).join("") || '<div class="empty">No transcript.</div>';
+    const sc = (r.scorecard || []).map((s) => `<div class="sc${s.met ? " met" : ""}"><span class="mark" aria-hidden="true"></span><div><b>${s.label}</b><span class="sr"> (${s.met ? "met" : "not met"})</span>${s.note ? `<div class="muted" style="font-size:var(--t-xs);margin-top:2px">${s.note}</div>` : ""}</div></div>`).join("") || '<div class="empty">No scorecard.</div>';
+    const ai = (r.actionItems || []).map((a) => `<div class="ai"><span class="kind ${a.type}">${a.type}</span><div>${a.content}${a.rubricTag ? `<span class="note">${a.rubricTag}</span>` : ""}</div></div>`).join("") || '<div class="empty">No action items.</div>';
+    const hues = ["suggestion", "approval", "question", "concern", "statement"], seen = [];
+    const av = (n) => { if (!seen.includes(n)) seen.push(n); const h = hues[seen.indexOf(n) % hues.length];
+      return `<span class="av" aria-hidden="true" style="--av:var(--k-${h});--av-bg:var(--k-${h}-bg)">${String(n || "?").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase()}</span>`; };
+    const tx = (r.transcript || []).map((u) => `<div class="row">${av(u.speaker)}<div><div class="line1"><span class="who">${u.speaker}</span><span class="t">${u.t}</span></div><div class="text">${u.text}</div></div><span class="tag">${u.classification ? `<span class="kind ${u.classification}">${u.classification}</span>` : ""}</span></div>`).join("") || '<div class="empty">No transcript.</div>';
     $("list-view").style.display = "none";
     const d = $("detail"); d.style.display = "block";
     d.innerHTML = `
-      <div style="display:flex;align-items:center;gap:12px"><button class="linkbtn back" id="back">← All crits</button><button class="linkbtn back" id="dl" style="margin-left:auto">Download .json</button></div>
-      <h1 style="margin:4px 0">${m.title || "Critique"}</h1>
-      <div class="meta" style="margin-bottom:12px">${m.team ? m.team + " · " : ""}${m.library || ""} · invited: ${(m.invited || []).join(", ") || "—"} · spoke: ${(m.speakers || []).join(", ") || "—"}</div>
-      <div class="panel"><h2>Critique quality</h2>${sc}</div>
-      <div class="panel"><h2>Action items</h2>${ai}</div>
-      <div class="panel"><h2>Transcript</h2>${tx}</div>`;
+      <div class="detailbar"><button class="textbtn" id="back" style="font-size:var(--t-sm);text-decoration:underline;text-underline-offset:3px">Back to all crits</button><button class="btn" id="dl">Download .json</button></div>
+      <h1>${cleanTitle(m.title) || "Critique"}</h1>
+      <div class="detailmeta">${[m.team, m.library].filter(Boolean).join(" · ")}<br>Invited: ${(m.invited || []).join(", ") || "none"}<br>Spoke: ${(m.speakers || []).join(", ") || "none"}</div>
+      <section class="section"><div class="sechead"><h2>Critique quality</h2></div>${sc}</section>
+      <section class="section"><div class="sechead"><h2>Action items</h2></div>${ai}</section>
+      <section class="section"><div class="sechead"><h2>Transcript</h2></div><div class="tt">${tx}</div></section>`;
     $("back").onclick = () => { d.style.display = "none"; $("list-view").style.display = "block"; };
     $("dl").onclick = () => downloadJson(r);
     window.scrollTo(0, 0);
   }
 
-  $("f-all").onclick = () => { filter = "all"; $("f-all").classList.add("on"); $("f-mine").classList.remove("on"); render(); };
-  $("f-mine").onclick = () => { filter = "mine"; $("f-mine").classList.add("on"); $("f-all").classList.remove("on"); render(); };
+  const setFilter = (f) => { filter = f; $("f-all").setAttribute("aria-pressed", f === "all"); $("f-mine").setAttribute("aria-pressed", f === "mine"); render(); };
+  $("f-all").onclick = () => setFilter("all");
+  $("f-mine").onclick = () => setFilter("mine");
   loadList();
+
+  // "Onboarding Flow v3 — design critique" reads as "Onboarding Flow v3"
+  function cleanTitle(t) { return String(t || "").replace(/\s*[—–-]\s*(design\s+)?crit(ique)?\s*$/i, ""); }
+
+  // New crit: choose the library (and optionally the design) here, then open the room.
+  async function openNew(open) {
+    $("newcrit").hidden = !open; $("newBtn").setAttribute("aria-expanded", open);
+    if (!open) return;
+    if (!$("ncLib").options.length) {
+      const libs = ((await fetch("/api/libraries").then((r) => r.json()).catch(() => ({}))).libraries || []).filter((l) => l.status !== "stub");
+      $("ncLib").innerHTML = libs.map((l) => `<option value="${l.id}">${l.name}</option>`).join("");
+      if (libs.some((l) => l.id === "ux-product-design")) $("ncLib").value = "ux-product-design";
+      const crits = (await fetch("/api/events").then((r) => r.json()).catch(() => ({}))).crits || [];
+      const live = crits.find((e) => e.status === "live");
+      if (live) { $("ncCal").hidden = false; $("ncCal").textContent = `${cleanTitle(live.title)} is on your calendar now.`; }
+    }
+    $("ncLib").focus();
+  }
+  $("newBtn").onclick = () => openNew($("newcrit").hidden);
+  $("ncCancel").onclick = () => openNew(false);
+  $("ncForm").onsubmit = (e) => {
+    e.preventDefault();
+    const q = new URLSearchParams({ library: $("ncLib").value });
+    if ($("ncDesign").value.trim()) q.set("design", $("ncDesign").value.trim());
+    if ($("ncAuto").checked) q.set("autojoin", "1");
+    location.href = "/live/?" + q.toString();
+  };
+  if (location.hash === "#new") openNew(true);
 </script>
 </body>
 </html>

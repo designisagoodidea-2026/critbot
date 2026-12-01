@@ -4,158 +4,216 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Live critique · Critbot</title>
+<link rel="stylesheet" href="/live/critbot.css?v=2" />
 <style>
-  :root { font-family: Inter, -apple-system, system-ui, sans-serif; color: #1a1a1a; }
-  body { margin: 0; background: #0f1115; color: #e8eaed; }
-  :focus-visible { outline: 2px solid #6aa3f0; outline-offset: 2px; }
-  button.linkbtn { background: none; border: 0; padding: 0; border-radius: 3px; font-family: inherit; cursor: pointer; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 20px; }
-  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
-  h1 { font-size: 18px; margin: 0; }
-  .controls { display: flex; gap: 8px; align-items: center; }
-  select, button { font: inherit; font-size: 13px; border-radius: 8px; border: 1px solid #2a2f3a; background: #1a1d24; color: #e8eaed; padding: 8px 12px; }
-  button.rec { background: #e5484d; border-color: #e5484d; color: #fff; cursor: pointer; font-weight: 600; }
-  button.rec.on { background: #1a1d24; border-color: #e5484d; color: #e5484d; }
-  .status { font-size: 12px; color: #8b93a3; }
-  .panel { background: #161922; border: 1px solid #232838; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
-  .panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #8b93a3; margin: 0 0 12px; }
-  .score { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .score .cell { background: #1a1d24; border: 1px solid #232838; border-radius: 8px; padding: 8px; font-size: 12px; }
-  .cell .lbl { color: #c7ccd6; } .cell .note { color: #6f7787; font-size: 11px; margin-top: 4px; }
-  .cell.met { border-color: #2e7d57; } .cell.met .dot { color: #46c08a; } .cell .dot { color: #6f7787; }
-  #transcript { max-height: 300px; overflow-y: auto; padding-right: 4px; }
-  .utt { padding: 8px 0; border-bottom: 1px solid #1c2130; }
-  .utt .meta { font-size: 11px; color: #8b93a3; margin-bottom: 2px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  .editlink { font-size: 10px; color: #6f7787; cursor: pointer; }
-  .editlink:hover { color: #9aa3b2; }
-  .edited { font-size: 9px; color: #46c08a; text-transform: uppercase; letter-spacing: .05em; }
-  .x { cursor: pointer; color: #8b93a3; font-size: inherit; }
-  .tagin, .whyin { font-size: 11px; padding: 2px 6px; border-radius: 5px; border: 1px solid #2a2f3a; background: #1a1d24; color: #e8eaed; }
-  .tagin { width: 120px; } .whyin { width: 230px; }
-  .mini { font-size: 11px; padding: 2px 8px; border-radius: 5px; border: 1px solid #2e7d57; background: #18372b; color: #46c08a; cursor: pointer; }
-  .mini-link { font-size: 11px; color: #8b93a3; cursor: pointer; }
-  .speakers { font-size: 11px; color: #8b93a3; margin-bottom: 10px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
-  .spkchip { display: inline-flex; align-items: center; gap: 6px; }
-  .consent { font-size: 11px; color: #6f7787; margin: 2px 0 14px; }
-  .upcoming { font-size: 12px; color: #c7ccd6; background: #161922; border: 1px solid #232838; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .upcoming .live { color: #46c08a; font-weight: 600; }
-  .upcoming .soon { color: #8b93a3; }
-  .upcoming label { display: inline-flex; align-items: center; gap: 6px; color: #8b93a3; }
-  .joinbtn { font-size: 11px; padding: 4px 10px; border-radius: 6px; border: 1px solid #6aa3f0; background: #1b2c46; color: #6aa3f0; cursor: pointer; }
-  .utt .text { font-size: 14px; line-height: 1.4; }
-  .chip { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #232838; color: #c7ccd6; }
-  .chip.approval { background: #18372b; color: #46c08a; }
-  .chip.suggestion { background: #1b2c46; color: #6aa3f0; }
-  .chip.concern { background: #3a2a18; color: #e0a356; }
-  .chip.question { background: #2a2342; color: #b18cf0; }
-  .chip.pending { background: #20242e; color: #6f7787; }
-  .spk { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-  .ovl { font-size: 9px; text-transform: uppercase; letter-spacing: .05em; color: #8b93a3; border: 1px solid #2a2f3a; border-radius: 3px; padding: 1px 4px; }
-  .interim { color: #8b93a3; font-style: italic; min-height: 18px; margin-bottom: 6px; }
-  /* coaching cards: prioritized; the left edge color is the cue's severity */
-  .coach .card { display: flex; align-items: flex-start; gap: 12px; background: #1a1d24; border: 1px solid #232838; border-left: 3px solid #6f7787; border-radius: 8px; padding: 12px 16px; margin-bottom: 8px; }
-  .coach .card.high { border-left-color: #e0a356; }
-  .coach .card.med  { border-left-color: #6aa3f0; }
-  .coach .card.low  { border-left-color: #46c08a; }
-  .coach .k { font-size: 10px; text-transform: uppercase; letter-spacing: .07em; color: #8b93a3; margin-bottom: 4px; }
-  .coach .n { font-size: 14px; line-height: 1.5; color: #eef0f3; }
-  .coach .count { margin-left: auto; font-size: 11px; color: #8b93a3; white-space: nowrap; }
-  .empty { color: #6f7787; font-size: 13px; }
-  .settings .setrow { margin: 12px 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
-  .settings .setrow.consent { color: #8b93a3; font-size: 12px; }
+  /* The live page is a meeting room: full viewport, the design on stage,
+     Critbot's read of the crit in a side panel, recording in a bottom bar. */
+  html, body { height: 100%; }
+  body.room { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); height: 100vh; overflow: hidden; }
+  .room .topbar { width: auto; margin: 0; padding: 8px 20px; gap: 8px 20px; flex-wrap: nowrap; }
+  .room .wordmark { flex: none; }
+  .meeting { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .meeting .sep { color: var(--line); }
+  .meeting h1 { font-size: var(--t-md); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; letter-spacing: -0.01em; }
+  .meeting .sub { font-size: var(--t-sm); color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .state { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 9px; border-radius: 999px; font-size: var(--t-xs); font-weight: 700; color: var(--ink-2); background: var(--sunk); box-shadow: inset 0 0 0 1px var(--border); }
+  .state:empty { display: none; }
+  .state.on { color: var(--red); background: var(--red-tint); box-shadow: none; }
+  .state.on::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .timer { flex: none; font-weight: 700; font-size: var(--t-sm); font-variant-numeric: tabular-nums; }
+  .room .nav { flex: none; }
 
-  /* ── Mobile (phones). Scoped here so the desktop layout above is untouched. ── */
-  @media (max-width: 640px) {
-    /* Flex column lets us reorder: bring the live transcript onto the first
-       screen, above the taller scorecard/coaching panel. */
-    .wrap { display: flex; flex-direction: column; padding: 16px; }
-    /* Header sticks to the top so Start/Stop + Save crit stay reachable while the
-       page is scrolled down to the transcript. Full-bleed (negative margins undo
-       the wrap padding) so scrolled content doesn't show through the side gaps. */
-    header {
-      order: 1; flex-direction: column; align-items: stretch; gap: 10px;
-      position: sticky; top: 0; z-index: 10; background: #0f1115;
-      margin: -16px -16px 12px; padding: 12px 16px; border-bottom: 1px solid #232838;
-    }
-    #settings         { order: 2; }
-    #upcoming         { order: 3; }
-    .panel-transcript { order: 4; scroll-margin-top: 96px; }  /* ← transcript above… */
-    .panel-quality    { order: 5; }                            /*    …scorecard+coaching */
 
-    h1 { font-size: 22px; }
-    .controls { flex-wrap: wrap; gap: 8px; }
-    .controls button { flex: 1 1 auto; }     /* buttons fill the row, easy to tap */
-    button, select { padding: 12px 16px; font-size: 14px; }
-    button.rec { min-width: 96px; }
+  .room-main { display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
 
-    .panel { padding: 12px; margin-bottom: 12px; }     /* tighten */
-    .score { grid-template-columns: repeat(2, 1fr); }  /* 4 cramped cols → 2 */
-    /* Fixed, internally-scrolling transcript. Capped below viewport height so the
-       scorecard/coaching panel below always peeks in. Newest line auto-pins
-       (see tr.scrollTop = tr.scrollHeight in render). */
-    #transcript { height: 46vh; max-height: 46vh; }
+  /* Stage: the design under critique, participants beneath */
+  .stage { display: flex; flex-direction: column; gap: 12px; padding: 16px; min-width: 0; min-height: 0; }
+  .canvas { position: relative; flex: 1; min-height: 0; border-radius: var(--r); background: var(--sunk); border: 1px solid var(--border); overflow: hidden; }
+  .canvas iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .stage-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: start; gap: 10px; padding: 24px; max-width: 520px; margin: 0 auto; }
+  .stage-empty h2 { font-size: var(--t-lg); }
+  .stage-empty label { margin-top: 4px; }
+  .stage-empty form { display: flex; gap: 8px; width: 100%; margin-top: 6px; }
+  .stage-empty input { flex: 1; min-width: 0; }
 
-    /* While recording, collapse the header down to JUST the Stop button, so the
-       headline, "listening…" status, Team Crits, Settings and Save crit all leave
-       the viewport and the transcript owns the screen. They return on Stop. */
-    body.recording #titlebar,
-    body.recording .controls > a,
-    body.recording #settings-btn,
-    body.recording #save { display: none; }
-    body.recording header { gap: 0; padding-top: 10px; padding-bottom: 10px; }
-    body.recording .panel-transcript { scroll-margin-top: 64px; }
+
+  .people { display: flex; gap: 8px; overflow-x: auto; flex: none; min-height: 40px; scrollbar-width: none; }
+  .people:empty { display: none; }
+
+  /* Side panel: Transcript and People */
+  .side { background: var(--panel); border-left: 1px solid var(--border); display: flex; flex-direction: column; min-height: 0; }
+  .qdot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px var(--line); }
+  .qdot.met { background: var(--k-approval); box-shadow: none; }
+  .tabs { display: flex; gap: 4px; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+  .tabs button { font: inherit; font-size: var(--t-sm); color: var(--ink-2); background: none; border: 0; padding: 6px 10px; border-radius: var(--r-ctl); cursor: pointer; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--ink); background: var(--sunk); font-weight: 700; }
+  .tabpanel { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 12px 16px; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .tabpanel[hidden] { display: none; }
+  .side .tt .row { padding: 10px 6px; grid-template-columns: 28px minmax(0, 1fr); }
+  .side .tt .tag { grid-column: 2; margin-top: 6px; flex-wrap: wrap; }
+  .side .tt .text { font-size: var(--t-sm); }
+  .interim { color: var(--ink-3); font-size: var(--t-sm); padding: 10px 6px 4px 40px; }
+  /* Older comments step back: opacity and colour fall with age, to a floor */
+  .side .tt .row { opacity: max(.45, calc(1 - var(--age, 0) * .07)); filter: saturate(max(.15, calc(1 - var(--age, 0) * .12))); }
+  .side .tt .row:hover, .side .tt .row:focus-within, .side .tt .row.editing { opacity: 1; filter: none; }
+  .interim:empty { display: none; }
+
+  /* Heads-up display: a vertical stack of traffic lights, one per criterion.
+     Opening it slides each criterion's name and read out beside its light. */
+  .hud { position: absolute; left: 12px; top: 12px; z-index: 4; --tl-go: #23874c; --tl-wait: #b7791f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hud { --tl-go: #4cc38a; --tl-wait: #f0b429; } }
+  :root[data-theme="dark"] .hud { --tl-go: #4cc38a; --tl-wait: #f0b429; }
+  .hud[hidden] { display: none; }
+  .hud-lights { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 999px; background: var(--panel); border: 1px solid var(--border); box-shadow: 0 2px 8px rgb(0 0 0 / .10); font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .hud.open .hud-lights { border-radius: 10px; padding: 8px 12px 8px 8px; box-shadow: 0 8px 24px rgb(0 0 0 / .14); }
+  .hud .row { display: flex; align-items: center; height: 15px; }
+  .tl { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--tl-wait); flex: none; }
+  .row.met .tl { background: var(--tl-go); }
+  /* name and read share one line, so the lights never move when it opens */
+  .hud .txt { display: flex; gap: 6px; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; font-size: var(--t-xs); line-height: 15px; }
+  .hud.open .txt { max-width: 360px; opacity: 1; margin-left: 8px; }
+  .hud .txt b { font-weight: 500; color: var(--ink-2); }
+  .hud .row.met .txt b { color: var(--ink); font-weight: 700; }
+  .hud .txt b { flex: none; }
+  .hud .txt .note { color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+  .hud .row.chg .txt b { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hud .txt { transition: max-width .2s ease-out, opacity .15s ease-out, margin-left .2s ease-out; }
   }
+
+  /* People tab */
+  .tabs .count { font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .grp { font-size: var(--t-xs); font-weight: 700; color: var(--ink-2); margin: 14px 6px 4px; }
+  .grp:first-child { margin-top: 8px; }
+  .grp .m { font-weight: 400; }
+  .person { display: flex; align-items: center; gap: 10px; padding: 8px 6px; font-size: var(--t-sm); }
+  .person .av img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+  .person .av.photo { padding: 0; overflow: hidden; }
+  .person .note { margin-left: auto; font-size: var(--t-xs); color: var(--ink-3); }
+  .person .note.live { color: var(--k-approval); font-weight: 700; }
+  .roombox { margin: 4px 6px 8px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .roombox img { display: block; width: 100%; aspect-ratio: 16 / 7; object-fit: cover; }
+  .voice { padding: 10px; border-top: 1px solid var(--border); display: grid; gap: 6px; }
+  .roombox img + .voice { border-top: 0; }
+  .voice .line { font-size: var(--t-sm); }
+  .voice .lbl { font-size: var(--t-xs); color: var(--ink-2); }
+  .voice .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .voice .done { display: flex; align-items: center; gap: 8px; font-size: var(--t-xs); color: var(--k-approval); font-weight: 700; }
+
+  /* Control bar: recording in the middle, like a call */
+  .controlbar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 12px 20px; background: var(--panel); border-top: 1px solid var(--border); }
+  .controlbar .left { font-size: var(--t-sm); color: var(--ink-2); min-width: 0; }
+  .controlbar .right { justify-self: end; display: flex; align-items: center; gap: 12px; font-size: var(--t-xs); color: var(--ink-2); }
+  .controlbar .right select { height: 30px; }
+  .controlbar .btn.rec { height: 42px; padding: 0 22px; font-size: var(--t-md); }
+
+  /* Stage image (sample designs) */
+  .canvas img.design { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--sunk); }
+
+  /* Participant video tiles (sample crit). The platform owns real video. */
+  .people.tiles { min-height: 0; }
+  .tile { position: relative; flex: 1 1 0; min-width: 132px; max-width: 220px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: #2a2d32; }
+  .tile.wide { flex-grow: 1.6; max-width: 340px; }
+  .tile .cap { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 700; color: #fff; background: rgb(0 0 0 / .55); padding: 2px 8px; border-radius: 999px; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .tile .when { position: absolute; right: 6px; top: 6px; font-size: 10px; font-weight: 700; color: #fff; background: var(--k-approval); padding: 1px 6px; border-radius: 999px; }
+  .tile { cursor: pointer; }
+  .tile.as { box-shadow: 0 0 0 3px var(--k-suggestion); }
+  /* The presenter (the design's owner) leads the row and stays put as it scrolls */
+  .tile.presenter { position: sticky; left: 0; z-index: 1; flex-grow: 1.3; max-width: 280px; }
+  .tile.presenter:not(.as) { box-shadow: 4px 0 0 var(--ground); }
+  .tile .when.as { background: var(--k-suggestion); }
+  .tile .whos { position: absolute; right: 6px; bottom: 6px; height: 24px; font-size: 11px; font-weight: 700; padding: 0 8px; border: 0; border-radius: 999px; background: #fff; color: #111214; cursor: pointer; }
+
+  /* Shared-room attribution: Critbot's guess, confirmed with one tap */
+  .who.guess { color: var(--ink-2); }
+  .room-tag { font-size: var(--t-xs); color: var(--ink-3); }
+  .attr { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; padding: 8px; border-radius: 8px; background: var(--sunk); }
+  .attr .q { flex-basis: 100%; font-size: var(--t-xs); color: var(--ink-2); }
+  .namechip { height: 26px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--panel); font: inherit; font-size: var(--t-xs); font-weight: 500; cursor: pointer; color: var(--ink); }
+  .namechip:hover { border-color: var(--line); }
+  .namechip.likely { border-color: var(--ink); font-weight: 700; }
+  .av.unsure { box-shadow: inset 0 0 0 1.5px var(--line); background: none; color: var(--ink-2); }
+
+  @media (max-width: 900px) {
+    body.room { height: auto; overflow: visible; }
+    .room .topbar { flex-wrap: wrap; }
+    .meeting { order: 3; flex-basis: 100%; }
+    .room .nav { margin-left: auto; }
+    .room-main { grid-template-columns: minmax(0, 1fr); }
+    .tile { flex: none; width: 132px; }
+    .tile.wide { width: 200px; }
+    .canvas { height: 42vh; flex: none; }
+    .side { border-left: 0; border-top: 1px solid var(--border); }
+    .tabpanel { overflow: visible; }
+    .controlbar { position: sticky; bottom: 0; grid-template-columns: 1fr auto; }
+    .controlbar .right { display: none; }
+  }
+  @media (max-width: 560px) {
+    .room .nav { display: none; }
+    .stage { padding: 12px; }
+    }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div id="titlebar"><h1>Live critique</h1><div class="status" id="status">Press Start and allow microphone access.</div></div>
-    <div class="controls">
-      <a href="/live/sessions.html" class="status" style="color:#6aa3f0;text-decoration:none">Team crits</a>
-      <button id="settings-btn" aria-expanded="false" aria-controls="settings">Settings</button>
-      <button id="save">Save crit</button>
-      <button id="rec" class="rec">● Start</button>
-    </div>
-  </header>
-
-  <div id="settings" class="panel settings" style="display:none">
-    <h2>Settings</h2>
-    <div class="setrow">
-      <label class="status">Library
-        <select id="library">
-          <option value="ux-product-design">UX Product Design</option>
-          <option value="marketing-design">Marketing Design</option>
-          <option value="hbr-strategy">HBR-Inspired</option>
-        </select>
-      </label>
-      <a href="/live/libraries.html" class="status" style="color:#6aa3f0;text-decoration:none">Manage libraries</a>
-      <a href="/live/roster.html" class="status" style="color:#6aa3f0;text-decoration:none">Roster</a>
-    </div>
-    <div class="setrow">
-      <label class="status"><input type="checkbox" id="autojoin" onchange="autoJoin=this.checked; renderUpcoming();"> Auto-join when a crit starts</label>
-    </div>
-    <div class="setrow consent">Critbot records your microphone. Get everyone's consent before you start.</div>
+<body class="room">
+<header class="topbar-wrap"><div class="topbar">
+  <a class="wordmark" href="/live/sessions.html" title="Team crits">Critbot</a>
+  <div class="meeting">
+    <span class="sep" aria-hidden="true">/</span>
+    <h1 id="critTitle">New crit</h1>
+    <span class="state" id="statePill"></span>
+    <span class="timer" id="timer" hidden>0:00</span>
   </div>
+</div></header>
 
-  <div id="upcoming" class="upcoming"></div>
-
-  <div class="panel panel-quality">
-    <h2>Critique quality</h2>
-    <div class="score" id="score"><div class="empty">No scores yet.</div></div>
-    <div class="coach" style="margin-top:16px">
-      <h3 style="font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#8b93a3;margin:0 0 8px">Coaching</h3>
-      <div id="coach"><div class="empty">No coaching yet.</div></div>
-    </div>
-  </div>
-
-  <div class="panel panel-transcript">
-    <h2>Transcript <span class="chip" id="brain">…</span> <span class="status" id="diar"></span></h2>
-    <div id="speakers" class="speakers"></div>
-    <div id="transcript"><div class="empty">No speech yet.</div></div>
-    <div class="interim" id="interim"></div>
-  </div>
+<!-- Library and auto-join are chosen in New crit on Team crits and arrive in the URL. -->
+<div hidden>
+  <select id="library" aria-label="Library">
+    <option value="ux-product-design">UX Product Design</option>
+    <option value="marketing-design">Marketing Design</option>
+    <option value="hbr-strategy">HBR-Inspired</option>
+  </select>
 </div>
+
+<main class="room-main">
+  <section class="stage" aria-label="Design being critiqued">
+    <div class="canvas" id="canvas">
+      <div class="stage-empty" id="stageEmpty">
+        <h2>Show the design being critiqued</h2>
+        <label for="designUrl">Figma link</label>
+        <form id="designForm"><input id="designUrl" type="url" required placeholder="https://www.figma.com/design/…" /><button class="btn primary" type="submit">Show design</button></form>
+      </div>
+      <iframe id="designFrame" hidden title="Design being critiqued" allowfullscreen></iframe>
+      <img id="designImg" class="design" hidden alt="Design being critiqued" />
+      <div class="hud" id="hud" hidden>
+        <button class="hud-lights" id="hudBar" aria-expanded="false"><span id="rubric"></span></button>
+      </div>
+    </div>
+    <div class="people" id="speakers" aria-label="Participants"></div>
+  </section>
+
+  <aside class="side" aria-label="Critbot">
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-transcript" aria-selected="true" aria-controls="panel-transcript">Transcript</button>
+      <button role="tab" id="tab-people" aria-selected="false" aria-controls="panel-people">People <span class="count" id="peopleCount"></span></button>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-transcript" aria-labelledby="tab-transcript">
+      <div class="interim" id="interim"></div>
+      <div id="transcript" class="tt"><div class="empty">No speech yet.</div></div>
+    </div>
+    <div class="tabpanel" role="tabpanel" id="panel-people" aria-labelledby="tab-people" hidden>
+      <div id="people"><div class="empty">People appear here as Critbot hears them.</div></div>
+    </div>
+  </aside>
+</main>
+
+
+<footer class="controlbar">
+  <div class="left"><span id="status"></span> <span id="savestate"></span></div>
+  <button id="rec" class="btn rec">Start recording</button>
+  <div class="right"><span id="speakas"></span></div>
+</footer>
 
 <script src="/lens/lens.js?v=5"></script>
 <script src="/engine/classifyScoreCoach.js?v=5"></script>
@@ -188,7 +246,13 @@ function resultToUtterances(dgResult, speakerName){
 }
 
 /* ═══════════ STATE & HELPERS ═══════════ */
-const SPEAKER_COLORS = ["#46c08a", "#6aa3f0", "#e0a356", "#b18cf0", "#e5848a"];
+const SEV_LABEL = { high: "High", med: "Medium", low: "Low" };
+const AV_HUES = ["suggestion", "approval", "question", "concern", "statement"];
+function avatar(id, name) {
+  const h = AV_HUES[(id || 0) % AV_HUES.length];
+  const ini = String(name || "?").trim().split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+  return `<span class="av" aria-hidden="true" style="--av:var(--k-${h});--av-bg:var(--k-${h}-bg)">${ini}</span>`;
+}
 let library = null, libraryId = null, ws = null, audioCtx = null, processor = null, source = null, stream = null;
 let finals = [];           // accumulated final utterances
 let speakerNames = {};     // {0:"Speaker 0"} — rename-friendly later
@@ -206,18 +270,21 @@ const setStatus = (s) => ($("status").textContent = s);
 /* ═══════════ LLM AVAILABILITY & RUBRIC LIBRARY (Screen 2 lens) ═══════════ */
 async function detectLLM() {
   try { llmOn = (await (await fetch("/api/health")).json()).llm === true; } catch { llmOn = false; }
-  $("brain").textContent = llmOn ? "AI Enhanced" : "heuristic";
-  $("brain").className = "chip " + (llmOn ? "approval" : "");
 }
 detectLLM();
 
 async function loadLibrary(id) {
   libraryId = id;
   library = await (await fetch("/rubric-libraries/" + id + ".json")).json();
-  $("diar").textContent = library.name;
+  renderUpcoming();
   llmScore = null;
   rerender();
 }
+// New crit (on Team crits) passes its choices in the URL.
+const setup = new URLSearchParams(location.search);
+const sample = setup.has("demo"); // /live/?demo: the sample crit
+if (setup.get("library")) { const sel = $("library"), v = setup.get("library");
+  if (![...sel.options].some((o) => o.value === v)) sel.add(new Option(v, v)); sel.value = v; }
 loadLibrary($("library").value);
 $("library").onchange = (e) => loadLibrary(e.target.value);
 
@@ -227,18 +294,19 @@ function nameFor(n) { return speakerNames[n] || ("Speaker " + n); }
 // M5: rename speakers ("Speaker 0" → "Sarah"). Names live in speakerNames; the
 // view resolves display names from speakerId, so a rename updates every comment.
 function renderSpeakers() {
-  const bar = $("speakers"); if (!bar) return;
+  if (sample) return renderTiles();
+  const bar = $("people");
   const ids = [...new Set(finals.map((u) => u.speakerId).filter((v) => v != null))];
-  if (!ids.length) { bar.innerHTML = ""; return; }
-  bar.innerHTML = ids.map((id) => {
-    const color = SPEAKER_COLORS[id % SPEAKER_COLORS.length];
-    const dot = `<span class="spk" style="background:${color}"></span>`;
+  $("peopleCount").textContent = ids.length || "";
+  if (!ids.length) { bar.innerHTML = '<div class="empty">People appear here as Critbot hears them.</div>'; return; }
+  bar.innerHTML = '<div class="grp">Heard in this crit</div>' + ids.map((id) => {
     if (editingSpeakerId === id) {
-      return `<span class="spkchip">${dot}<input id="spk-name" class="tagin" value="${nameFor(id)}"/>` +
-        ` <button class="mini" onclick="speakerDone(${id})">save</button>` +
-        ` <button class="linkbtn mini-link" onclick="speakerCancel()">cancel</button></span>`;
+      return `<div class="person">${avatar(id, nameFor(id))}<input id="spk-name" value="${nameFor(id)}" aria-label="Speaker name" style="height:28px;font-size:var(--t-xs)"/>` +
+        `<button class="btn small" onclick="speakerDone(${id})">Save</button>` +
+        `<button class="textbtn" onclick="speakerCancel()">Cancel</button></div>`;
     }
-    return `<span class="spkchip">${dot}${nameFor(id)} <button class="linkbtn editlink" onclick="speakerEdit(${id})">rename</button></span>`;
+    const last = finals.length && finals[finals.length - 1].speakerId === id;
+    return `<div class="person">${avatar(id, nameFor(id))}<b>${nameFor(id)}</b><button class="textbtn" onclick="speakerEdit(${id})">Rename</button>${last ? '<span class="note live">Speaking</span>' : ""}</div>`;
   }).join("");
 }
 function speakerEdit(id) { editingSpeakerId = id; renderSpeakers(); const e = $("spk-name"); if (e) { e.focus(); e.select(); } }
@@ -248,6 +316,7 @@ function speakerDone(id) {
   if (v) speakerNames[id] = v;
   editingSpeakerId = null;
   rerender(); // re-resolves names across the whole transcript
+  if (!on) autoSave(); // a rename after the crit updates the saved record
 }
 
 // A "comment" is a whole sentence (or a speaker's turn), not a Deepgram fragment.
@@ -255,6 +324,7 @@ function speakerDone(id) {
 /* ═══════════ COMMENT ASSEMBLY · fragments → whole-sentence comments ═══════════ */
 function commitComment(speakerId, t, text) {
   text = (text || "").trim(); if (!text) return;
+  if (sample) speakerId = demoSpeaker; // demo: attribute to whoever is picked
   // store speakerId so renaming a speaker updates every one of their comments
   const u = { speakerId, speaker: nameFor(speakerId), t, text, classification: null, aiSuggestion: null };
   finals.push(u);
@@ -320,42 +390,88 @@ function rerender() {
   const coaching = window.CritbotCoach.run(view, library);
   lastView = view; lastScorecard = scorecard; lastCoaching = coaching; // snapshot for export
 
-  // scorecard
-  const sc = $("score");
-  sc.innerHTML = scorecard.length ? "" : '<div class="empty">No scores yet.</div>';
-  scorecard.forEach((s) => {
-    const d = document.createElement("div");
-    d.className = "cell" + (s.met ? " met" : "");
-    d.innerHTML = `<span class="dot">${s.met ? "●" : "○"}</span> <span class="lbl">${s.label}</span><div class="note">${s.note}</div>`;
-    sc.appendChild(d);
-  });
 
-  // transcript — chronological, scrollable window auto-scrolled to the newest
+  // transcript: newest on top; older comments fade (see .row --age)
   const tr = $("transcript");
   tr.innerHTML = view.length ? "" : '<div class="empty">No speech yet.</div>';
-  for (let i = 0; i < view.length; i++) {
+  for (let i = view.length - 1; i >= 0; i--) {
     const u = view[i];
-    const color = SPEAKER_COLORS[(finals[i] && finals[i].speakerId || 0) % SPEAKER_COLORS.length];
     const cls = u.classification || "pending";
     const el = document.createElement("div");
-    el.className = "utt";
+    el.className = "row" + (editingIndex === i ? " editing" : "");
+    el.id = "c" + i; el.style.setProperty("--age", view.length - 1 - i);
+    const sid = finals[i] && finals[i].speakerId;
     el.innerHTML =
-      `<div class="meta"><span class="spk" style="background:${color}"></span>` +
-      `<b>${u.speaker}</b> <span>${u.t}</span> ` + chipArea(i, cls, u.corrected) +
-      (finals[i] && finals[i].overlap ? ` <span class="ovl">overlap</span>` : "") + `</div>` +
-      `<div class="text">${u.text}</div>`;
+      (isGuess(sid) ? `<span class="av unsure" aria-hidden="true">?</span>` : avatar(sid, u.speaker)) +
+      `<div><div class="line1">${whoHtml(sid, u.speaker)}<span class="t">${u.t}</span>` +
+      (finals[i] && finals[i].overlap ? `<span class="t">overlap</span>` : "") + `</div>` +
+      `<div class="text">${u.text}</div></div>` +
+      `<span class="tag">` + chipArea(i, cls, u.corrected) + `</span>` +
+      (editingIndex === i ? `<div class="edit">${editControls(i)}</div>` : "") +
+      (isGuess(sid) && firstOfVoice(i) ? attrHtml(sid) : "");
     tr.appendChild(el);
   }
-  if (editingIndex < 0) tr.scrollTop = tr.scrollHeight; // keep newest in view (don't yank while editing)
+  // keep the newest in view, unless editing or reading further down
+  const pt = $("panel-transcript"); if (editingIndex < 0 && pt.scrollTop < 80) pt.scrollTop = 0;
   renderSpeakers();
 
-  // coaching — a few readable, prioritized cards
-  const co = $("coach");
-  co.innerHTML = coaching.length ? "" : '<div class="empty">No coaching yet.</div>';
-  coaching.forEach((c) => co.insertAdjacentHTML("beforeend",
-    `<div class="card ${c.severity}"><div class="body"><div class="k">${c.kind}</div><div class="n">${c.nudge}</div></div>` +
-    (c.count > 1 ? `<span class="count">×${c.count}</span>` : "") + `</div>`));
+  renderHud(scorecard);
+
 }
+// Heads-up display. One traffic light per rubric criterion, stacked. Open it
+// (click, or a criterion flipping) and each light's name and read slide out in
+// place. Critbot reports how the crit is going; it does not suggest questions.
+let lastSig = null, hudPinned = false, hudTimer = null;
+function renderHud(scorecard) {
+  $("hud").hidden = !finals.length;
+  const sig = scorecard.map((s) => (s.met ? "1" : "0")).join("");
+  const changed = lastSig && lastSig.length === sig.length ? [...sig].map((c, k) => c !== lastSig[k]) : [];
+  const metN = scorecard.filter((s) => s.met).length;
+  $("hudBar").setAttribute("aria-label", `Critique quality, ${metN} of ${scorecard.length} met`);
+  $("rubric").innerHTML = scorecard.map((s, k) =>
+    `<span class="row${s.met ? " met" : ""}${changed[k] ? " chg" : ""}"><span class="tl"></span>` +
+    `<span class="txt"><b>${s.label}<span class="sr"> (${s.met ? "met" : "not yet"})</span></b>${s.note ? `<span class="note">${s.note}</span>` : ""}</span></span>`).join("");
+  if (changed.some(Boolean)) hudOpen(true, false);
+  lastSig = sig;
+}
+function hudOpen(open, byHand) {
+  clearTimeout(hudTimer);
+  if (byHand) hudPinned = open;
+  $("hud").classList.toggle("open", open); $("hudBar").setAttribute("aria-expanded", open);
+  if (open && !hudPinned) hudTimer = setTimeout(() => { if (!$("hud").matches(":hover")) hudOpen(false, false); else hudOpen(true, false); }, 6000);
+}
+$("hudBar").onclick = (e) => { e.stopPropagation(); hudOpen(!$("hud").classList.contains("open"), true); };
+document.addEventListener("click", (e) => { if ($("hud").classList.contains("open") && !$("hud").contains(e.target)) hudOpen(false, true); });
+
+/* ═══════════ STAGE · the design under critique ═══════════ */
+// The design comes from a Figma link (Critbot does not see the call's screen).
+// Comments are about the whole design by default. Anchoring feedback to frames
+// happens after the crit, on action items, in the Figma plugin.
+let designOn = false, designUrl = "";
+function figmaEmbed(url) { return "https://www.figma.com/embed?embed_host=critbot&url=" + encodeURIComponent(url); }
+function showDesign(url, embedSrc) {
+  designUrl = url; designOn = !!url;
+  const f = $("designFrame"), img = $("designImg"), isImg = /\.(png|jpe?g|webp|gif)(\?|$)/i.test(url);
+  f.hidden = !(designOn && !isImg); img.hidden = !(designOn && isImg);
+  if (designOn && isImg) { img.src = url; f.removeAttribute("src"); }
+  else if (designOn) { f.src = embedSrc || figmaEmbed(url); img.removeAttribute("src"); }
+  else { f.removeAttribute("src"); img.removeAttribute("src"); }
+  $("stageEmpty").hidden = designOn;
+  if (!sample) { try { designOn ? localStorage.setItem("critbot.design", url) : localStorage.removeItem("critbot.design"); } catch (_) {} }
+  rerender();
+}
+$("designForm").onsubmit = (e) => { e.preventDefault(); const v = $("designUrl").value.trim(); if (v) showDesign(v); };
+if (setup.get("design") && !sample) showDesign(setup.get("design"));
+else try { const saved = localStorage.getItem("critbot.design"); if (saved && !/\/live\/demo\//.test(saved)) { $("designUrl").value = saved; } } catch (_) {}
+
+/* ═══════════ SIDE PANEL TABS ═══════════ */
+function showTab(name) {
+  ["transcript", "people"].forEach((t) => {
+    $("tab-" + t).setAttribute("aria-selected", t === name);
+    $("panel-" + t).hidden = t !== name;
+  });
+}
+["transcript", "people"].forEach((t) => { $("tab-" + t).onclick = () => showTab(t); });
 
 /* ═══════════ AUDIO + TRANSPORT · capture (AudioWorklet) · WebSocket · reconnect ═══════════ */
 function downsampleTo16k(float32, inRate) {
@@ -439,7 +555,7 @@ function handleWsMessage(ev) {
 function sendAudio(float32, sr) {
   if (!ws || ws.readyState !== WebSocket.OPEN) return;
   ws.send(downsampleTo16k(float32, sr).buffer);
-  if (++framesSent === 1) { console.log("[critbot] audio flowing"); setStatus("Listening"); }
+  if (++framesSent === 1) { console.log("[critbot] audio flowing"); setStatus(""); }
 }
 
 // Modern AudioWorklet capture (off the main thread), with a ScriptProcessor
@@ -489,8 +605,10 @@ async function startAudio() {
 }
 
 async function start() {
-  finals = []; editingIndex = -1; classificationOverrides = {}; pending = null; speakerNames = {}; rerender();
+  finals = []; editingIndex = -1; classificationOverrides = {}; pending = null; speakerNames = {}; roomVoice = {}; if (sample) setupCast(); rerender();
   framesSent = 0; gotReady = false; userStopped = false; reconnectAttempts = 0; sessionStartedAt = new Date().toISOString();
+  critId = "crit-" + sessionStartedAt.replace(/[^0-9]/g, "").slice(0, 14); $("savestate").textContent = ""; tickTimer();
+  clearInterval(saveTimer); saveTimer = setInterval(autoSave, 60000);
 
   connectWS();
 
@@ -512,6 +630,7 @@ async function start() {
 
 function stop() {
   userStopped = true; // distinguishes a real Stop from a network blip (no reconnect)
+  clearInterval(saveTimer); setTimeout(autoSave, 1800); // after the last sentence is flushed
   if (workletNode) { try { workletNode.port.onmessage = null; workletNode.disconnect(); } catch (_) {} }
   if (processor) processor.disconnect();
   if (source) source.disconnect();
@@ -523,7 +642,7 @@ function stop() {
     setTimeout(flushPending, 1200);  // commit the last sentence (incl. Deepgram's post-stop flush)
     setTimeout(() => { if (s && s.readyState === WebSocket.OPEN) s.close(); }, 1500);
   } else { flushPending(); }
-  setStatus("Stopped");
+  setStatus("");
   processor = source = stream = audioCtx = workletNode = null;
 }
 
@@ -532,16 +651,19 @@ function stop() {
 // Corrections persist server-side and bias future classification (few-shot). ---
 function chipArea(i, cls, corrected) {
   if (editingIndex !== i) {
-    return `<span class="chip ${cls}">${cls}</span>` +
-      (corrected ? ` <span class="edited">edited</span>` : "") +
-      ` <button class="linkbtn editlink" onclick="critEdit(${i})">edit</button>`;
+    return `<span class="kind ${cls}">${cls}</span>` +
+      (corrected ? `<span class="note">edited</span>` : "") +
+      `<button class="textbtn" onclick="critEdit(${i})" aria-label="Edit tag">Edit</button>`;
   }
   // edit mode: the suggested tag as a deletable chip + an EMPTY new-tag input
-  return `<span class="chip ${cls}" id="sugchip">${cls} <button class="linkbtn x" onclick="critClearTag()" title="Delete this tag" aria-label="Delete this tag">✕</button></span>` +
-    ` <input id="edit-tag" class="tagin" placeholder="new tag" aria-label="New tag"/>` +
-    ` <button class="mini" onclick="critDone(${i})">done</button>` +
-    ` <button class="linkbtn mini-link" onclick="critCancel()">cancel</button>` +
-    ` <input id="edit-why" class="whyin" placeholder="Why this tag? (optional)" aria-label="Why this tag"/>`;
+  return `<span class="kind ${cls}" id="sugchip">${cls}<button class="iconbtn" onclick="critClearTag()" title="Delete this tag" aria-label="Delete this tag">` +
+    `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></button></span>`;
+}
+function editControls(i) {
+  return `<input id="edit-tag" placeholder="New tag" aria-label="New tag" style="width:120px"/>` +
+    `<input id="edit-why" placeholder="Why? (optional)" aria-label="Why this tag" style="flex:1;min-width:140px"/>` +
+    `<button class="btn small primary" onclick="critDone(${i})">Done</button>` +
+    `<button class="textbtn" onclick="critCancel()">Cancel</button>`;
 }
 function critEdit(i) { editingIndex = i; rerender(); const e = $("edit-tag"); if (e) e.focus(); }
 function critCancel() { editingIndex = -1; rerender(); }
@@ -555,6 +677,7 @@ async function critDone(i) {
   const oldTag = (lastView[i] && lastView[i].classification) || null;
   classificationOverrides[i] = newTag;
   editingIndex = -1; rerender();
+  if (!on) autoSave(); // a correction after the crit updates the saved record
   setStatus(`Tag changed to ${newTag}.`);
   try {
     await fetch("/api/correct", { method: "POST", headers: { "content-type": "application/json" },
@@ -575,13 +698,13 @@ async function buildCritRecord() {
   const payload = {
     libraryId,
     meta: {
-      title: evt ? evt.title : (library ? library.name : "") + " critique",
+      title: evt ? cleanTitle(evt.title) : (library ? library.name : "") + " critique",
       library: library ? library.name : null,
       source: evt ? "calendar" : "live",
-      startedAt: sessionStartedAt, endedAt: new Date().toISOString(),
+      startedAt: sessionStartedAt, endedAt: new Date().toISOString(), design: designUrl || null,
       invited: evt ? (evt.attendees || []).map((a) => (a && (a.name || a.email)) || String(a)) : []
     },
-    utterances: lastView.map((u) => ({ speaker: u.speaker, t: u.t, text: u.text, classification: u.classification, trigger: u.trigger || null })),
+    utterances: lastView.map((u, i) => ({ speaker: u.speaker, t: u.t, text: u.text, classification: u.classification, trigger: u.trigger || null })),
     scorecard: lastScorecard,
     coaching: lastCoaching
   };
@@ -591,46 +714,182 @@ async function buildCritRecord() {
 // Save = publish the crit to the team store (Team Crits). No file download —
 // grab a .json from the crit's page in Team Crits if you need one (e.g. to load
 // into the Figma plugin). downloadFile() stays available for that.
-async function saveCrit() {
-  if (!lastView.length) { setStatus("Nothing to save yet. Start a crit first."); return; }
-  setStatus("Saving crit…");
+// Crits save themselves: every minute while recording, on Stop, and after a
+// tag or speaker correction. One id per crit, so each save replaces the last.
+let critId = null, saving = false, saveAgain = false, saveTimer = null;
+async function autoSave() {
+  if (!critId || !lastView.length) return;
+  if (saving) { saveAgain = true; return; }
+  saving = true;
   const r = await buildCritRecord();
-  if (!r || !r.record) { setStatus("Save failed. Is the relay running?"); return; }
-  let out; try { out = await (await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ record: r.record }) })).json(); } catch (e) { out = null; }
-  const n = (r.record.actionItems || []).length;
-  if (out && out.ok) setStatus(`Saved to Team crits with ${n} action item${n === 1 ? "" : "s"}.`);
-  else setStatus(`Save failed${out && out.error ? ": " + out.error : "."}`);
+  let out = null;
+  if (r && r.record) {
+    r.record.id = critId;
+    try { out = await (await fetch("/api/sessions", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ record: r.record }) })).json(); } catch (e) { out = null; }
+  }
+  $("savestate").textContent = out && out.ok
+    ? "Saved to Team crits at " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + "."
+    : "Couldn't save this crit. Critbot will try again.";
+  saving = false;
+  if (saveAgain) { saveAgain = false; autoSave(); }
 }
-$("save").onclick = saveCrit;
-$("settings-btn").onclick = () => { const s = $("settings"), open = s.style.display === "none"; s.style.display = open ? "block" : "none"; $("settings-btn").setAttribute("aria-expanded", open); };
+
 
 /* ═══════════ CALENDAR / AUTO-JOIN (M6) ═══════════ */
 // Calendar awareness: surface the live/next crit, and (opt-in) auto-arm capture
 // when a crit goes live, attaching the event's title + invited roster to the
 // session. The productized version dispatches a Recall.ai bot into the call
 // (see /api/join seam); the prototype auto-starts local capture instead.
-let autoJoin = false, activeEvent = null, joining = false, upcomingCrits = [];
+let autoJoin = setup.get("autojoin") === "1", activeEvent = null, joining = false, upcomingCrits = [];
 
 function fmtClock(iso) { try { return new Date(iso).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); } catch (_) { return ""; } }
 async function fetchEvents() {
   try { upcomingCrits = (await (await fetch("/api/events")).json()).crits || []; } catch (_) { upcomingCrits = []; }
   renderUpcoming();
 }
+/* ═══════════ SHARED ROOMS · voice attribution ═══════════ */
+// People who join with their own account are attributed by the platform. A
+// shared room is one microphone with several voices: diarization separates the
+// voices, Critbot guesses who each one is, and one tap confirms it for every
+// comment in that voice. roomVoice: speakerId -> { room, guess, conf, confirmed }
+let roomVoice = {}, rooms = {};
+function isGuess(id) { return !!(roomVoice[id] && !roomVoice[id].confirmed); }
+function firstOfVoice(i) { const id = finals[i].speakerId; return finals.findIndex((u) => u.speakerId === id) === i; }
+function whoHtml(id, name) {
+  const v = roomVoice[id];
+  if (!v) return `<span class="who">${name}</span>`;
+  return v.confirmed ? `<span class="who">${name}</span><span class="room-tag">${v.room}</span>`
+    : `<span class="who guess">${v.guess}?</span><span class="room-tag">${v.room}</span>`;
+}
+function chipsHtml(id) {
+  const v = roomVoice[id];
+  return (rooms[v.room] || []).map((m) => `<button class="namechip${m === v.guess ? " likely" : ""}" onclick="attributeVoice(${id}, '${m}')">${m}</button>`).join("");
+}
+function attrHtml(id) {
+  const v = roomVoice[id];
+  return `<div class="attr"><span class="q">Who is this? Critbot guesses ${v.guess} (${v.conf}).</span>${chipsHtml(id)}</div>`;
+}
+// A mistaken pick goes back to Critbot's guess.
+function unattributeVoice(id) {
+  delete speakerNames[id]; roomVoice[id].confirmed = false;
+  rerender();
+  if (!on) autoSave();
+}
+function attributeVoice(id, name) {
+  speakerNames[id] = name; roomVoice[id].confirmed = true;
+  rerender();
+  if (!on) autoSave();
+}
+
+
+/* ═══════════ SAMPLE CRIT · /live/?demo ═══════════ */
+// A synthetic crit to show the room: generated people (not real), a sample
+// design, a short transcript, and one shared office room.
+const PEOPLE = [
+  { id: 0, name: "Maya Chen", img: "presenter.jpg", presenter: true },
+  { id: 1, name: "Jordan Lee", img: "p1.jpg" }, { id: 2, name: "Priya Shah", img: "p2.jpg" },
+  { id: 3, name: "Theo Brooks", img: "p3.jpg" }, { id: 4, name: "Ken Watanabe", img: "p4.jpg" },
+  { id: 5, name: "Ana Ruiz", img: "p5.jpg" }
+];
+function renderTiles() {
+  const bar = $("speakers"); bar.classList.add("tiles");
+  const recent = finals.slice(-3).map((u) => u.speakerId);
+  const roomSpoke = recent.some((id) => roomVoice[id]);
+  bar.innerHTML = PEOPLE.map((p) => {
+    const at = recent.lastIndexOf(p.id);
+    return `<div class="tile${p.presenter ? " presenter" : ""}${demoSpeaker === p.id ? " as" : ""}" onclick="setSpeakingAs(${p.id})" title="Speak as ${p.name}"><img src="/live/demo/${p.img}" alt="" />` +
+      (demoSpeaker === p.id ? `<span class="when as">Speaking as</span>` : at >= 0 ? `<span class="when">Spoke recently</span>` : "") +
+      `<span class="cap">${p.name}${p.presenter ? " · presenting" : ""}</span></div>`;
+  }).join("") + Object.keys(rooms).map((room) =>
+    `<div class="tile wide${roomSpoke ? " speaking" : ""}${roomVoice[demoSpeaker] ? " as" : ""}"><img src="/live/demo/office.jpg" alt="" /><span class="cap">${room} · ${rooms[room].length} people</span>` +
+    (roomVoice[demoSpeaker] ? `<span class="when as">Speaking as voice ${"ABC"[demoSpeaker - 10]}</span>` : "") +
+    `<button class="whos" onclick="event.stopPropagation(); showTab('people')">Who's who</button></div>`).join("");
+  renderPeople();
+}
+// People tab for the sample crit: presenter, people who joined on their own,
+// and each shared room with its voices to confirm.
+function renderPeople() {
+  if (!sample) return;
+  const recent = finals.slice(-3).map((u) => u.speakerId);
+  const person = (p, note) => `<div class="person"><span class="av photo"><img src="/live/demo/${p.img}" alt="" /></span><b>${p.name}</b>${note}</div>`;
+  const pres = PEOPLE.filter((p) => p.presenter), rest = PEOPLE.filter((p) => !p.presenter);
+  let html = '<div class="grp">Presenting</div>' + pres.map((p) => person(p, "")).join("") +
+    '<div class="grp">Joined on their own</div>' +
+    rest.map((p) => person(p, recent.includes(p.id) ? '<span class="note live">Spoke recently</span>' : "")).join("");
+  Object.keys(rooms).forEach((room) => {
+    const ids = Object.keys(roomVoice).map(Number).filter((id) => roomVoice[id].room === room);
+    html += `<div class="grp">${room} <span class="m">· ${rooms[room].length} people</span></div><div class="roombox"><img src="/live/demo/office.jpg" alt="" />` +
+      ids.map((id, k) => { const v = roomVoice[id], first = finals.find((u) => u.speakerId === id);
+        return `<div class="voice"><span class="lbl">Voice ${"ABC"[k]}${first ? "" : " · not heard yet"}</span>` + (first ? `<div class="line">“${first.text}”</div>` : "") +
+          (v.confirmed ? `<div class="done">${speakerNames[id]}, confirmed <button class="textbtn" onclick="unattributeVoice(${id})">Undo</button></div>` : first ? `<div class="chips">${chipsHtml(id)}</div>` : "") + `</div>`; }).join("") + `</div>`;
+  });
+  $("people").innerHTML = html;
+  $("peopleCount").textContent = PEOPLE.length + Object.values(rooms).reduce((n, m) => n + m.length, 0);
+}
+
+// The cast of the sample crit; also restored when a demo recording starts.
+function setupCast() {
+  rooms = { "Studio 4B": ["Dana Wu", "Omar Reyes", "Lin Park"] };
+  roomVoice = { 10: { room: "Studio 4B", guess: "Dana Wu", conf: "likely" }, 11: { room: "Studio 4B", guess: "Omar Reyes", conf: "unsure" }, 12: { room: "Studio 4B", guess: "Lin Park", conf: "unsure" } };
+  PEOPLE.forEach((p) => { speakerNames[p.id] = p.name; });
+  renderSpeakingAs();
+}
+
+// Demo only: one person voices everyone, so live speech goes to whoever is
+// picked here (a tile, the picture-in-picture, this menu, or keys 1 to 9).
+let demoSpeaker = 0;
+function demoVoices() {
+  return PEOPLE.map((p) => ({ id: p.id, label: p.name }))
+    .concat([10, 11, 12].map((id, k) => ({ id, label: "Studio 4B, voice " + "ABC"[k] })));
+}
+function setSpeakingAs(id) { demoSpeaker = id; renderSpeakingAs(); renderTiles(); }
+function renderSpeakingAs() {
+  $("speakas").innerHTML = `<label class="inline">Speaking as <select id="speakingAs">${demoVoices().map((v) =>
+    `<option value="${v.id}"${v.id === demoSpeaker ? " selected" : ""}>${v.label}</option>`).join("")}</select></label>`;
+  $("speakingAs").onchange = (e) => setSpeakingAs(+e.target.value);
+}
+document.addEventListener("keydown", (e) => {
+  if (!sample || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const n = parseInt(e.key, 10), v = demoVoices();
+  if (n >= 1 && n <= v.length) setSpeakingAs(v[n - 1].id);
+});
+
+function loadSample() {
+  setupCast();
+  const lines = [
+    [0, "0:12", "Today I want feedback on the checkout flow, mainly the address step and the review screen."],
+    [1, "1:40", "The intent is clear. I like how the order summary stays pinned on the right."],
+    [2, "3:05", "What happens if the address lookup fails? Did testing cover that?"],
+    [10, "4:20", "I worry the promo field pulls attention away from the pay button."],
+    [11, "5:02", "Could we try moving promo into a collapsed row under the total?"],
+    [3, "6:15", "The pay button could carry the total so people see what they are paying."],
+    [4, "6:48", "I am concerned the review screen is confusing. It feels off to me."],
+    [0, "7:30", "Good point. We tested lookup failure with five people and three recovered."]
+  ];
+  lines.forEach(([id, t, text]) => { finals.push({ speakerId: id, speaker: nameFor(id), t, text, classification: null, aiSuggestion: null }); });
+  showDesign("/live/demo/design.jpg");
+  $("statePill").textContent = "Sample crit";
+}
+if (sample) loadSample();
+
+// The meeting header: which crit this is, whether it is recording, and for how long.
 function renderUpcoming() {
-  const el = $("upcoming"); if (!el) return;
   const live = upcomingCrits.find((e) => e.status === "live");
   const next = upcomingCrits.find((e) => e.status === "upcoming");
-  let html = "";
-  if (live) {
-    html += `<span class="live">● Live: ${live.title}</span> <span class="soon">${(live.attendees || []).length} invited</span>`;
-    if (on && activeEvent && activeEvent.id === live.id) html += ` <span class="soon">Joined</span>`;
-    else if (!on) html += ` <button class="joinbtn" onclick="joinLive()">Join now</button>`;
-  } else if (next) {
-    html += `<span class="soon">Next crit: ${next.title} at ${fmtClock(next.start)} (in ${next.startsInMin} min)</span>`;
-  } else {
-    html += `<span class="soon">No crits on the calendar.</span>`;
-  }
-  el.innerHTML = html; // auto-join toggle now lives in Settings
+  const ev = on ? activeEvent : live;
+  const libName = library ? library.name : "";
+  $("critTitle").textContent = ev ? cleanTitle(ev.title) : (libName ? libName + " crit" : "New crit");
+  $("statePill").textContent = on ? "Recording" : (sample && finals.length ? "Sample crit" : "");
+  $("statePill").classList.toggle("on", on);
+  document.title = (on ? "● " : "") + $("critTitle").textContent + " · Critbot";
+}
+// "Onboarding Flow v3 — design critique" reads as "Onboarding Flow v3"
+function cleanTitle(t) { return String(t || "").replace(/\s*[—–-]\s*(design\s+)?crit(ique)?\s*$/i, ""); }
+let timerId = null;
+function tickTimer() {
+  if (!sessionStartedAt) return;
+  const s = Math.max(0, Math.floor((Date.now() - new Date(sessionStartedAt)) / 1000));
+  $("timer").textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
 }
 function joinLive() { const live = upcomingCrits.find((e) => e.status === "live"); if (live) joinEvent(live); }
 function joinEvent(ev) { activeEvent = ev; joining = true; if (!on) $("rec").click(); else joining = false; }
@@ -648,10 +907,13 @@ let on = false;
 $("rec").onclick = async () => {
   on = !on;
   $("rec").classList.toggle("on", on);
-  $("rec").textContent = on ? "■ Stop" : "● Start";
+  $("rec").textContent = on ? "Stop recording" : "Start recording";
+  $("timer").hidden = false; clearInterval(timerId);
+  if (on) timerId = setInterval(tickTimer, 1000);
   document.body.classList.toggle("recording", on); // collapse header to Stop-only on mobile
   if (on) {
-    if (!joining) activeEvent = null; // manual Start = no calendar event attached
+    // Start during a calendar crit attaches it; otherwise it is an unscheduled crit.
+    if (!joining) activeEvent = upcomingCrits.find((e) => e.status === "live") || null;
     joining = false;
     // iOS WebKit: the AudioContext must be created AND resumed synchronously
     // inside this user-gesture handler — before any await (getUserMedia's prompt
@@ -662,16 +924,7 @@ $("rec").onclick = async () => {
     } catch (_) {}
     try {
       await start(); renderUpcoming();
-      // On phones, drop the page to the live transcript so it (plus a peek of the
-      // scorecard below) fills the screen, rather than leaving the controls on top.
-      if (window.matchMedia("(max-width: 640px)").matches) {
-        const tp = document.querySelector(".panel-transcript"), hd = document.querySelector("header");
-        if (tp) setTimeout(() => {
-          const y = tp.getBoundingClientRect().top + window.scrollY - (hd ? hd.offsetHeight : 0) - 8;
-          window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-        }, 80);
-      }
-    } catch (e) { setStatus("Microphone error: " + e.message); on = false; $("rec").classList.remove("on"); $("rec").textContent = "● Start"; document.body.classList.remove("recording"); }
+    } catch (e) { setStatus("Microphone error: " + e.message); on = false; $("rec").classList.remove("on"); $("rec").textContent = "Start recording"; document.body.classList.remove("recording"); clearInterval(timerId); renderUpcoming(); }
   } else { stop(); renderUpcoming(); }
 };
 </script>

@@ -4,59 +4,68 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Roster · Critbot</title>
+<link rel="stylesheet" href="/live/critbot.css?v=1" />
 <style>
-  :root { font-family: Inter, -apple-system, system-ui, sans-serif; }
-  body { margin: 0; background: #0f1115; color: #e8eaed; }
-  :focus-visible { outline: 2px solid #6aa3f0; outline-offset: 2px; }
-  button.linkbtn { background: none; border: 0; padding: 0; border-radius: 3px; font-family: inherit; cursor: pointer; }
-  .wrap { max-width: 900px; margin: 0 auto; padding: 24px; }
-  a { color: #6aa3f0; text-decoration: none; }
-  header { display: flex; align-items: baseline; justify-content: space-between; }
-  h1 { font-size: 19px; margin: 0; }
-  .sub { font-size: 12px; color: #8b93a3; line-height: 1.5; margin: 12px 0 0; }
-  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #8b93a3; margin: 24px 0 12px; }
-  .panel { background: #161922; border: 1px solid #232838; border-radius: 12px; padding: 16px; }
-  select, button, input { font: inherit; font-size: 13px; border-radius: 8px; border: 1px solid #2a2f3a; background: #1a1d24; color: #e8eaed; padding: 8px 10px; }
-  button { cursor: pointer; } button.primary { background: #6aa3f0; border-color: #6aa3f0; color: #0f1115; font-weight: 600; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 8px 8px; border-bottom: 1px solid #1c2130; font-size: 13px; vertical-align: middle; }
-  th { color: #8b93a3; font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
-  td input { width: 96%; } .namec input { font-weight: 600; }
-  .muted { color: #6f7787; font-size: 12px; }
-  .row-actions button.linkbtn { color: #8b93a3; font-size: 12px; }
-  .policy-card { font-size: 13px; color: #c7ccd6; line-height: 1.5; margin-top: 12px; }
-  .bar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
-  .ok { color: #46c08a; font-size: 12px; }
+  #ptable td { vertical-align: middle; padding-top: 6px; padding-bottom: 6px; }
+  #ptable td input:not([type="radio"]), #ptable td select { width: 100%; }
+  #ptable .namec input { font-weight: 700; }
+  #ptable th:first-child, #ptable td:first-child { width: 4.5rem; }
+  #ptable th:last-child, #ptable td:last-child { width: 4rem; text-align: right; }
+  .bar { display: flex; gap: 12px 16px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+  .policy { display: flex; flex-direction: column; gap: 12px; max-width: 68ch; }
+  .policy select { align-self: flex-start; }
+  .policy .desc { font-size: var(--t-md); line-height: 1.5; margin: 0; }
+  .policy .note { font-size: var(--t-sm); color: var(--ink-2); line-height: 1.5; margin: 0; }
+  .ok { font-size: var(--t-sm); color: var(--ink-2); }
+
+  /* Narrow: each participant becomes a stacked block */
+  @media (max-width: 720px) {
+    #ptable tr:first-child { display: none; }
+    #ptable, #ptable tbody, #ptable tr, #ptable td { display: block; width: 100% !important; text-align: left !important; }
+    #ptable tr.prow { border-bottom: 1px solid var(--border); padding: 8px 0; }
+    #ptable td { border: 0; padding: 4px 0; }
+    #ptable td[data-l]::before { content: attr(data-l); display: block; font-size: var(--t-xs); color: var(--ink-2); margin-bottom: 4px; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><h1>Roster &amp; relationship policy</h1><a href="/live/">← Live critique</a></header>
+<header class="topbar-wrap"><div class="topbar">
+  <a class="wordmark" href="/live/sessions.html">Critbot</a>
+  <nav class="nav" aria-label="Critbot">
+    <a href="/live/sessions.html">Team crits</a>
+    <a href="/live/libraries.html">Libraries</a>
+    <a href="/live/roster.html" aria-current="page">Roster</a>
+  </nav>
+</div></header>
 
-  <h2>Participants</h2>
-  <div class="panel">
+<main class="page">
+  <div class="pagehead"><h1>Roster and relationship policy</h1></div>
+
+  <section class="section" aria-labelledby="p-h">
+    <div class="sechead"><h2 id="p-h">Participants</h2></div>
     <table id="ptable">
       <tr><th>Presenter</th><th>Name</th><th>Role</th><th>Authority</th><th>Expertise</th><th></th></tr>
     </table>
     <div class="bar">
-      <button onclick="addParticipant()">Add participant</button>
-      <button onclick="seedFromCalendar()">Seed from calendar invitees</button>
+      <button class="btn" onclick="addParticipant()">Add participant</button>
+      <button class="btn" onclick="seedFromCalendar()">Seed from calendar invitees</button>
     </div>
-  </div>
+  </section>
 
-  <h2>Relationship policy</h2>
-  <div class="panel">
-    <select id="policy" onchange="renderPolicy()"></select>
-    <div class="policy-card" id="policyCard"></div>
-    <div class="sub">Authority sets each person's relationship to the presenter (above, peer or below). The policy uses it to weight feedback, promote decisions, and flag strong points from junior people on the exported crit record.</div>
-  </div>
+  <section class="section" aria-labelledby="r-h">
+    <div class="sechead"><h2 id="r-h">Relationship policy</h2></div>
+    <div class="policy">
+      <select id="policy" onchange="renderPolicy()" aria-label="Relationship policy"></select>
+      <p class="desc" id="policyCard"></p>
+      <p class="note">Authority sets each person's relationship to the presenter (above, peer or below). The policy uses it to weight feedback, promote decisions, and flag strong points from junior people on the exported crit record.</p>
+    </div>
+  </section>
 
   <div class="bar">
-    <button class="primary" onclick="saveRoster()">Save roster &amp; policy</button>
-    <span class="ok" id="saved"></span>
+    <button class="btn primary" onclick="saveRoster()">Save roster and policy</button>
+    <span class="ok" id="saved" role="status"></span>
   </div>
-</div>
-
+</main>
 <script>
 const AUTH = [[1,"Designer (IC)"],[2,"Senior"],[3,"Lead / Manager"],[4,"Director+"]];
 let roster = { participants: [], presenterId: null, policyId: null };
@@ -79,12 +88,12 @@ function renderParticipants() {
   roster.participants.forEach((p) => {
     const tr = document.createElement("tr"); tr.className = "prow";
     tr.innerHTML =
-      `<td><input type="radio" name="presenter" ${roster.presenterId === p.id ? "checked" : ""} onchange="setPresenter('${p.id}')"></td>` +
-      `<td class="namec"><input value="${p.name || ""}" oninput="upd('${p.id}','name',this.value)"></td>` +
-      `<td><input value="${p.role || ""}" oninput="upd('${p.id}','role',this.value)" placeholder="title"></td>` +
-      `<td><select onchange="upd('${p.id}','authority',+this.value)">${AUTH.map(a => `<option value="${a[0]}" ${p.authority === a[0] ? "selected" : ""}>${a[1]}</option>`).join("")}</select></td>` +
-      `<td><input value="${(p.expertise || []).join(", ")}" oninput="updExp('${p.id}',this.value)" placeholder="e.g. accessibility, motion"></td>` +
-      `<td class="row-actions"><button class="linkbtn" onclick="removeP('${p.id}')">remove</button></td>`;
+      `<td data-l="Presenter"><input type="radio" name="presenter" aria-label="Presenter" ${roster.presenterId === p.id ? "checked" : ""} onchange="setPresenter('${p.id}')"></td>` +
+      `<td class="namec" data-l="Name"><input value="${p.name || ""}" aria-label="Name" oninput="upd('${p.id}','name',this.value)"></td>` +
+      `<td data-l="Role"><input value="${p.role || ""}" aria-label="Role" oninput="upd('${p.id}','role',this.value)" placeholder="Title"></td>` +
+      `<td data-l="Authority"><select aria-label="Authority" onchange="upd('${p.id}','authority',+this.value)">${AUTH.map(a => `<option value="${a[0]}" ${p.authority === a[0] ? "selected" : ""}>${a[1]}</option>`).join("")}</select></td>` +
+      `<td data-l="Expertise"><input value="${(p.expertise || []).join(", ")}" aria-label="Expertise" oninput="updExp('${p.id}',this.value)" placeholder="e.g. accessibility, motion"></td>` +
+      `<td><button class="textbtn" onclick="removeP('${p.id}')">Remove</button></td>`;
     t.appendChild(tr);
   });
 }

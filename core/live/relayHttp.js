@@ -258,7 +258,8 @@ async function handle(req, res) {
 
   // static
   let rel = decodeURIComponent(url);
-  if (rel === "/" || rel === "/live" || rel === "/live/") rel = "/live/index.html";
+  if (rel === "/") rel = "/live/sessions.html"; // home is Team crits
+  else if (rel === "/live" || rel === "/live/") rel = "/live/index.html";
   const filePath = path.normalize(path.join(ROOT, rel));
   if (!filePath.startsWith(ROOT)) { res.writeHead(403); res.end("forbidden"); return true; }
   await new Promise((resolve) => fs.readFile(filePath, (err, data) => {

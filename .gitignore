@@ -36,3 +36,9 @@ crit-records/
 
 # Local git worktrees (scripts/deploy.sh syncs this folder; never ship them)
 .worktrees/
+
+# impeccable review captures (local only)
+.impeccable/review/
+
+# impeccable decision sketches (local only)
+.impeccable/mocks/

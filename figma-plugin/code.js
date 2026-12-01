@@ -45,7 +45,7 @@ const SYNTHETIC_QUEUE = [
   }
 ];
 
-figma.showUI(__html__, { width: 360, height: 560 });
+figma.showUI(__html__, { width: 360, height: 560, themeColors: true });
 
 // Hand the queue to the UI once it's ready.
 figma.ui.postMessage({ kind: "load-queue", queue: SYNTHETIC_QUEUE });

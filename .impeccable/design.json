@@ -1,0 +1,884 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T23:59:22+00:00",
+  "title": "Design System: Critbot",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Soft Grey Ground",
+        "canonical": "#f3f4f6",
+        "tonalRamp": [
+          "#232529",
+          "#393e46",
+          "#4f5664",
+          "#636e82",
+          "#8c95a6",
+          "#b9bdc6",
+          "#dbdde0",
+          "#f1f2f3"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#999999",
+          "#bfbfbf",
+          "#dedede",
+          "#f2f2f2"
+        ]
+      },
+      "sunk": {
+        "role": "neutral",
+        "displayName": "Sunk Grey",
+        "canonical": "#f6f7f8",
+        "tonalRamp": [
+          "#232629",
+          "#3a4045",
+          "#505962",
+          "#657380",
+          "#8e99a4",
+          "#babfc5",
+          "#dcdee0",
+          "#f2f2f3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#111214",
+        "tonalRamp": [
+          "#242628",
+          "#3c3f43",
+          "#53575f",
+          "#6a707b",
+          "#9297a0",
+          "#bcbec3",
+          "#dcdddf",
+          "#f2f2f3"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#565a61",
+        "tonalRamp": [
+          "#252628",
+          "#3d3f42",
+          "#55585e",
+          "#6c7179",
+          "#94989e",
+          "#bdbfc2",
+          "#dddedf",
+          "#f2f2f3"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#74787f",
+        "tonalRamp": [
+          "#252627",
+          "#3e3f42",
+          "#56585d",
+          "#6e7178",
+          "#95989d",
+          "#bdbfc1",
+          "#dddedf",
+          "#f2f2f3"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e3e5e9",
+        "tonalRamp": [
+          "#242529",
+          "#3a3e45",
+          "#505662",
+          "#666e80",
+          "#8e95a4",
+          "#babdc5",
+          "#dcdde0",
+          "#f2f2f3"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Control Line",
+        "canonical": "#8d9199",
+        "tonalRamp": [
+          "#252627",
+          "#3d3f42",
+          "#55585d",
+          "#6d7179",
+          "#94979e",
+          "#bdbec2",
+          "#dddedf",
+          "#f2f2f3"
+        ]
+      },
+      "red": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#d52b1e",
+        "tonalRamp": [
+          "#371816",
+          "#61231e",
+          "#902a22",
+          "#c42d22",
+          "#dd5f55",
+          "#e1a29e",
+          "#ecd2d0",
+          "#f7eeee"
+        ]
+      },
+      "red-tint": {
+        "role": "primary",
+        "displayName": "Pale Signal",
+        "canonical": "#fbe9e7",
+        "tonalRamp": [
+          "#361a16",
+          "#602620",
+          "#8e2f25",
+          "#c03526",
+          "#d96659",
+          "#dfa69f",
+          "#ebd3d1",
+          "#f6efee"
+        ]
+      },
+      "on-red": {
+        "role": "neutral",
+        "displayName": "On Red",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#595959",
+          "#737373",
+          "#999999",
+          "#bfbfbf",
+          "#dedede",
+          "#f2f2f2"
+        ]
+      },
+      "k-approval": {
+        "role": "secondary",
+        "displayName": "Approval Green",
+        "canonical": "#1f7a46",
+        "tonalRamp": [
+          "#193324",
+          "#255a3c",
+          "#2e8553",
+          "#33b36a",
+          "#64ce91",
+          "#a5dabb",
+          "#d3e9dc",
+          "#eff6f2"
+        ]
+      },
+      "k-approval-bg": {
+        "role": "secondary",
+        "displayName": "Approval Green Tint",
+        "canonical": "#e6f3ec",
+        "tonalRamp": [
+          "#1e2e26",
+          "#304f3f",
+          "#407357",
+          "#4d9970",
+          "#79b997",
+          "#b0cfbe",
+          "#d7e4dd",
+          "#f0f4f2"
+        ]
+      },
+      "k-suggestion": {
+        "role": "secondary",
+        "displayName": "Suggestion Blue",
+        "canonical": "#1f56c2",
+        "tonalRamp": [
+          "#162136",
+          "#1f3560",
+          "#24488e",
+          "#2559c1",
+          "#5884da",
+          "#9fb5e0",
+          "#d0daeb",
+          "#eef1f6"
+        ]
+      },
+      "k-suggestion-bg": {
+        "role": "secondary",
+        "displayName": "Suggestion Blue Tint",
+        "canonical": "#e8eefb",
+        "tonalRamp": [
+          "#172036",
+          "#20345f",
+          "#26468d",
+          "#2757bf",
+          "#5a82d8",
+          "#a0b4df",
+          "#d1d9eb",
+          "#eef1f6"
+        ]
+      },
+      "k-concern": {
+        "role": "secondary",
+        "displayName": "Concern Amber",
+        "canonical": "#a84a00",
+        "tonalRamp": [
+          "#3c2410",
+          "#6c3a13",
+          "#a25110",
+          "#df6607",
+          "#f38e3f",
+          "#ecba93",
+          "#f0dccb",
+          "#f8f2ec"
+        ]
+      },
+      "k-concern-bg": {
+        "role": "secondary",
+        "displayName": "Concern Amber Tint",
+        "canonical": "#fbeee2",
+        "tonalRamp": [
+          "#372615",
+          "#623e1e",
+          "#915722",
+          "#c46f21",
+          "#dd9655",
+          "#e1be9d",
+          "#ecddd0",
+          "#f7f2ee"
+        ]
+      },
+      "k-question": {
+        "role": "secondary",
+        "displayName": "Question Violet",
+        "canonical": "#6a3fb5",
+        "tonalRamp": [
+          "#231c31",
+          "#3a2a55",
+          "#50367d",
+          "#653fa7",
+          "#8d6ec4",
+          "#b9aad5",
+          "#dbd5e7",
+          "#f1eff5"
+        ]
+      },
+      "k-question-bg": {
+        "role": "secondary",
+        "displayName": "Question Violet Tint",
+        "canonical": "#f0eafa",
+        "tonalRamp": [
+          "#231934",
+          "#39245b",
+          "#4e2c86",
+          "#6230b5",
+          "#8b62d0",
+          "#b8a4db",
+          "#dbd3e9",
+          "#f1eff6"
+        ]
+      },
+      "k-statement": {
+        "role": "secondary",
+        "displayName": "Statement Grey",
+        "canonical": "#565a61",
+        "tonalRamp": [
+          "#252628",
+          "#3d3f42",
+          "#55585e",
+          "#6c7179",
+          "#94989e",
+          "#bdbfc2",
+          "#dddedf",
+          "#f2f2f3"
+        ]
+      },
+      "k-statement-bg": {
+        "role": "secondary",
+        "displayName": "Statement Grey Tint",
+        "canonical": "#eef0f2",
+        "tonalRamp": [
+          "#232629",
+          "#3a4046",
+          "#4f5963",
+          "#647381",
+          "#8d99a5",
+          "#b9bfc5",
+          "#dbdee0",
+          "#f1f2f3"
+        ]
+      },
+      "ground-dark": {
+        "role": "neutral",
+        "displayName": "Soft Grey Ground (dark)",
+        "canonical": "#0d0e10",
+        "tonalRamp": [
+          "#242529",
+          "#3b3e44",
+          "#525761",
+          "#686f7e",
+          "#9096a2",
+          "#bbbec4",
+          "#dcdde0",
+          "#f2f2f3"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Panel White (dark)",
+        "canonical": "#17181b",
+        "tonalRamp": [
+          "#242528",
+          "#3c3e43",
+          "#53565f",
+          "#6a6e7b",
+          "#9295a0",
+          "#bcbdc3",
+          "#dcdddf",
+          "#f2f2f3"
+        ]
+      },
+      "sunk-dark": {
+        "role": "neutral",
+        "displayName": "Sunk Grey (dark)",
+        "canonical": "#1e2024",
+        "tonalRamp": [
+          "#242628",
+          "#3c3e44",
+          "#535760",
+          "#696f7d",
+          "#9196a1",
+          "#bbbec3",
+          "#dcdde0",
+          "#f2f2f3"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark)",
+        "canonical": "#eceef1",
+        "tonalRamp": [
+          "#23262a",
+          "#393e47",
+          "#4e5764",
+          "#626f83",
+          "#8b96a7",
+          "#b8bec6",
+          "#dbdde1",
+          "#f1f2f3"
+        ]
+      },
+      "ink-2-dark": {
+        "role": "neutral",
+        "displayName": "Ink 2 (dark)",
+        "canonical": "#a6abb3",
+        "tonalRamp": [
+          "#252628",
+          "#3c3f43",
+          "#53585f",
+          "#6a717b",
+          "#9297a0",
+          "#bcbec3",
+          "#dcdedf",
+          "#f2f2f3"
+        ]
+      },
+      "ink-3-dark": {
+        "role": "neutral",
+        "displayName": "Ink 3 (dark)",
+        "canonical": "#8a8f97",
+        "tonalRamp": [
+          "#252628",
+          "#3d3f42",
+          "#55585e",
+          "#6c7179",
+          "#94989e",
+          "#bdbfc2",
+          "#dddedf",
+          "#f2f2f3"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark)",
+        "canonical": "#2a2d32",
+        "tonalRamp": [
+          "#242628",
+          "#3c3f44",
+          "#535860",
+          "#69707c",
+          "#9197a1",
+          "#bbbec3",
+          "#dcdddf",
+          "#f2f2f3"
+        ]
+      },
+      "line-dark": {
+        "role": "neutral",
+        "displayName": "Control Line (dark)",
+        "canonical": "#666b73",
+        "tonalRamp": [
+          "#252628",
+          "#3d3f42",
+          "#55585e",
+          "#6c7179",
+          "#94989e",
+          "#bdbfc2",
+          "#dddedf",
+          "#f2f2f3"
+        ]
+      },
+      "red-dark": {
+        "role": "primary",
+        "displayName": "Signal Red (dark)",
+        "canonical": "#ff5545",
+        "tonalRamp": [
+          "#3c1410",
+          "#6c1b13",
+          "#a21d10",
+          "#df1907",
+          "#f34f3f",
+          "#ec9a93",
+          "#f0cfcb",
+          "#f8edec"
+        ]
+      },
+      "red-tint-dark": {
+        "role": "primary",
+        "displayName": "Pale Signal (dark)",
+        "canonical": "#3a1714",
+        "tonalRamp": [
+          "#311d1b",
+          "#552d2a",
+          "#7d3b36",
+          "#a7463e",
+          "#c5746d",
+          "#d5adaa",
+          "#e7d6d5",
+          "#f5f0ef"
+        ]
+      },
+      "k-approval-dark": {
+        "role": "secondary",
+        "displayName": "Approval Green (dark)",
+        "canonical": "#5fd197",
+        "tonalRamp": [
+          "#1a3326",
+          "#27583f",
+          "#318259",
+          "#37ae72",
+          "#67cb98",
+          "#a7d8bf",
+          "#d4e8de",
+          "#eff5f2"
+        ]
+      },
+      "k-approval-bg-dark": {
+        "role": "secondary",
+        "displayName": "Approval Green Tint (dark)",
+        "canonical": "#15301f",
+        "tonalRamp": [
+          "#1e2f24",
+          "#2e513b",
+          "#3d7652",
+          "#499d68",
+          "#76bc90",
+          "#aed1bb",
+          "#d7e5dc",
+          "#f0f5f2"
+        ]
+      },
+      "k-suggestion-dark": {
+        "role": "secondary",
+        "displayName": "Suggestion Blue (dark)",
+        "canonical": "#8cb1ff",
+        "tonalRamp": [
+          "#101e3c",
+          "#13306c",
+          "#103fa2",
+          "#074cdf",
+          "#3f79f3",
+          "#93afec",
+          "#cbd7f0",
+          "#ecf0f8"
+        ]
+      },
+      "k-suggestion-bg-dark": {
+        "role": "secondary",
+        "displayName": "Suggestion Blue Tint (dark)",
+        "canonical": "#17233d",
+        "tonalRamp": [
+          "#1c2330",
+          "#2c3854",
+          "#384d7a",
+          "#4261a4",
+          "#708ac2",
+          "#abb8d3",
+          "#d6dbe6",
+          "#f0f1f5"
+        ]
+      },
+      "k-concern-dark": {
+        "role": "secondary",
+        "displayName": "Concern Amber (dark)",
+        "canonical": "#ffad66",
+        "tonalRamp": [
+          "#3c2510",
+          "#6c3d13",
+          "#a25410",
+          "#df6b07",
+          "#f3933f",
+          "#ecbc93",
+          "#f0ddcb",
+          "#f8f2ec"
+        ]
+      },
+      "k-concern-bg-dark": {
+        "role": "secondary",
+        "displayName": "Concern Amber Tint (dark)",
+        "canonical": "#3a2413",
+        "tonalRamp": [
+          "#31251b",
+          "#563d29",
+          "#7e5434",
+          "#a96c3c",
+          "#c6936c",
+          "#d6bca9",
+          "#e7ddd5",
+          "#f5f2ef"
+        ]
+      },
+      "k-question-dark": {
+        "role": "secondary",
+        "displayName": "Question Violet (dark)",
+        "canonical": "#c2a1ff",
+        "tonalRamp": [
+          "#20103c",
+          "#32136c",
+          "#4310a2",
+          "#5307df",
+          "#7e3ff3",
+          "#b293ec",
+          "#d8cbf0",
+          "#f1ecf8"
+        ]
+      },
+      "k-question-bg-dark": {
+        "role": "secondary",
+        "displayName": "Question Violet Tint (dark)",
+        "canonical": "#2a1f40",
+        "tonalRamp": [
+          "#241f2e",
+          "#3b304f",
+          "#514073",
+          "#664d98",
+          "#8f7ab8",
+          "#bab0cf",
+          "#dcd7e4",
+          "#f2f0f4"
+        ]
+      },
+      "k-statement-dark": {
+        "role": "secondary",
+        "displayName": "Statement Grey (dark)",
+        "canonical": "#b3b8bf",
+        "tonalRamp": [
+          "#242628",
+          "#3c3f44",
+          "#535860",
+          "#6a717c",
+          "#9198a1",
+          "#bbbfc3",
+          "#dcdedf",
+          "#f2f2f3"
+        ]
+      },
+      "k-statement-bg-dark": {
+        "role": "secondary",
+        "displayName": "Statement Grey Tint (dark)",
+        "canonical": "#24272b",
+        "tonalRamp": [
+          "#242628",
+          "#3c3f44",
+          "#535860",
+          "#69717c",
+          "#9198a1",
+          "#bbbfc3",
+          "#dcdedf",
+          "#f2f2f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title on framed pages, one per page; the crit room has none."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Library names; the empty-stage prompt."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Wordmark, crit title in the room top bar, crit titles in lists."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Panel header labels, speaker names, scorecard labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Transcript on framed pages (1rem at 1000px+), Start/Stop in the control bar."
+      },
+      "body-sm": {
+        "displayName": "Body Sm",
+        "purpose": "Controls, tabs, status, table cells, side panel transcript."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Kind and state pills, HUD card, People groups, timestamps, counts, name chips."
+      }
+    },
+    "shadows": [
+      {
+        "name": "control-contact",
+        "value": "0 1px 1px rgb(0 0 0 / .04)",
+        "purpose": "Resting buttons."
+      },
+      {
+        "name": "segment-lift",
+        "value": "0 1px 2px rgb(0 0 0 / .08)",
+        "purpose": "Selected option of a segmented control."
+      },
+      {
+        "name": "hud-float",
+        "value": "0 2px 8px rgb(0 0 0 / .10)",
+        "purpose": "Resting traffic-light pill."
+      },
+      {
+        "name": "card-float",
+        "value": "0 8px 24px rgb(0 0 0 / .14)",
+        "purpose": "Open HUD card."
+      },
+      {
+        "name": "popover",
+        "value": "0 12px 32px rgb(0 0 0 / .14)",
+        "purpose": "Voice popover."
+      },
+      {
+        "name": "video-float",
+        "value": "0 8px 24px rgb(0 0 0 / .25)",
+        "purpose": "Retired: the presenter is now the first, pinned video tile."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fade",
+        "value": ".15s ease-out",
+        "purpose": "Background, colour and opacity on buttons, tabs, segments, text buttons and transcript rows; only under prefers-reduced-motion: no-preference."
+      },
+      {
+        "name": "hud-auto-open",
+        "value": "6000ms",
+        "purpose": "The HUD opens itself when a criterion flips, then closes unless hovered or opened by hand."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "560px",
+        "purpose": "Transcript kind pill drops under text; room stage pads 12px."
+      },
+      {
+        "name": "narrow",
+        "value": "640px",
+        "purpose": "12px gutter, 40px controls, toolbar tabs on their own row."
+      },
+      {
+        "name": "roster-stack",
+        "value": "720px"
+      },
+      {
+        "name": "room-stack",
+        "value": "900px",
+        "purpose": "Room scrolls, side panel under stage, canvas 42vh, sticky control bar; libraries go two-up."
+      },
+      {
+        "name": "wide",
+        "value": "1000px",
+        "purpose": "Transcript text steps to 1rem on framed pages."
+      }
+    ],
+    "focus": {
+      "value": "outline: 2px solid var(--k-suggestion); outline-offset: 2px"
+    },
+    "theming": "Dark follows prefers-color-scheme through the same custom properties; :root[data-theme] forces light or dark. The Figma plugin inlines its own tokens and switches on html.figma-dark.",
+    "hudLights": {
+      "go": "#23874c",
+      "wait": "#b7791f",
+      "note": "Local to the HUD (--tl-go, --tl-wait); not tokens; no dark values."
+    }
+  },
+  "components": [
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default action: white, hairline border, contact shadow.",
+      "html": "<button class=\"ds-btn\">Save crit</button>",
+      "css": ".ds-btn{font:500 13px/1 var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);height:34px;padding:0 12px;border:1px solid var(--border,#e3e5e9);border-radius:6px;background:var(--panel,#fff);color:var(--ink,#111214);box-shadow:0 1px 1px rgb(0 0 0/.04);cursor:pointer;transition:background-color .15s ease-out}.ds-btn:hover{background:var(--sunk,#f6f7f8)}.ds-btn:focus-visible{outline:2px solid var(--k-suggestion,#1f56c2);outline-offset:2px}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one emphasised non-recording action in a row.",
+      "html": "<button class=\"ds-btn-primary\">Compare</button>",
+      "css": ".ds-btn-primary{font:700 13px/1 var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);height:34px;padding:0 12px;border:1px solid var(--ink,#111214);border-radius:6px;background:var(--ink,#111214);color:var(--panel,#fff);cursor:pointer;transition:opacity .15s ease-out}.ds-btn-primary:hover{opacity:.88}.ds-btn-primary:focus-visible{outline:2px solid var(--k-suggestion,#1f56c2);outline-offset:2px}"
+    },
+    {
+      "name": "Start / Stop",
+      "kind": "button",
+      "refersTo": "button-record",
+      "description": "Red pill centred in the room control bar; the only red control. Recording state is red on tint with a square stop mark.",
+      "html": "<button class=\"ds-rec\">Start recording</button> <button class=\"ds-rec on\">Stop recording</button>",
+      "css": ".ds-rec{font:700 15px/1 var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);height:42px;min-width:96px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--red,#d52b1e);border-radius:999px;background:var(--red,#d52b1e);color:var(--on-red,#fff);cursor:pointer;transition:opacity .15s ease-out}.ds-rec::before{content:'';width:8px;height:8px;border-radius:50%;background:currentColor}.ds-rec:hover{opacity:.9}.ds-rec:focus-visible{outline:2px solid var(--k-suggestion,#1f56c2);outline-offset:2px}.ds-rec.on{background:var(--red-tint,#fbe9e7);border-color:var(--red-tint,#fbe9e7);color:var(--red,#d52b1e)}.ds-rec.on::before{border-radius:1px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "34px field with the stronger control line border.",
+      "html": "<input class=\"ds-input\" placeholder=\"Speaker name\">",
+      "css": ".ds-input{font:400 13px/1 var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);height:34px;padding:0 12px;border:1px solid var(--line,#8d9199);border-radius:6px;background:var(--panel,#fff);color:var(--ink,#111214)}.ds-input::placeholder{color:var(--ink-3,#74787f)}.ds-input:focus-visible{outline:2px solid var(--k-suggestion,#1f56c2);outline-offset:2px}"
+    },
+    {
+      "name": "Kind Pills",
+      "kind": "chip",
+      "refersTo": "kind-pill",
+      "description": "Comment kinds as tinted pills that always print their word.",
+      "html": "<span class=\"ds-kind approval\">Approval</span> <span class=\"ds-kind suggestion\">Suggestion</span> <span class=\"ds-kind concern\">Concern</span> <span class=\"ds-kind question\">Question</span> <span class=\"ds-kind\">Statement</span> <span class=\"ds-live\">Live</span>",
+      "css": ".ds-kind,.ds-live{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font:500 12px/1 var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);color:var(--k-statement,#565a61);background:var(--k-statement-bg,#eef0f2)}.ds-kind.approval{color:var(--k-approval,#1f7a46);background:var(--k-approval-bg,#e6f3ec)}.ds-kind.suggestion{color:var(--k-suggestion,#1f56c2);background:var(--k-suggestion-bg,#e8eefb)}.ds-kind.concern{color:var(--k-concern,#a84a00);background:var(--k-concern-bg,#fbeee2)}.ds-kind.question{color:var(--k-question,#6a3fb5);background:var(--k-question-bg,#f0eafa)}.ds-live{font-weight:700;color:var(--red,#d52b1e);background:var(--red-tint,#fbe9e7)}.ds-live::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "White work area on the grey ground with a bold header row and hairline rows inside.",
+      "html": "<div class=\"ds-ground\"><section class=\"ds-panel\"><div class=\"ds-head\"><h2>Critique quality</h2><span class=\"ds-count\">1 of 2 met</span></div><div class=\"ds-row met\"><span class=\"ds-mark\"></span><b>Design intent stated</b></div><div class=\"ds-row\"><span class=\"ds-mark\"></span><span>Evidence-based discussion</span></div></section></div>",
+      "css": ".ds-ground{background:var(--ground,#f3f4f6);padding:16px;font-family:var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif)}.ds-panel{background:var(--panel,#fff);border:1px solid var(--border,#e3e5e9);border-radius:10px;padding:16px 20px 20px;color:var(--ink,#111214)}.ds-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.ds-head h2{margin:0;font-size:13px;font-weight:700}.ds-count{margin-left:auto;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--sunk,#f6f7f8);font-variant-numeric:tabular-nums}.ds-row{display:flex;gap:12px;align-items:center;padding:10px 0;font-size:13px;color:var(--ink-2,#565a61)}.ds-row.met{color:var(--ink,#111214)}.ds-row+.ds-row{border-top:1px solid var(--border,#e3e5e9)}.ds-mark{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line,#8d9199);position:relative}.ds-row.met .ds-mark{background:var(--k-approval,#1f7a46);box-shadow:none}.ds-row.met .ds-mark::after{content:'';position:absolute;left:6px;top:3px;width:4px;height:8px;border:solid var(--panel,#fff);border-width:0 2px 2px 0;transform:rotate(45deg)}"
+    },
+    {
+      "name": "Transcript Row",
+      "kind": "custom",
+      "refersTo": "avatar",
+      "description": "Avatar, bold speaker and tabular time, comment text, kind pill top right.",
+      "html": "<div class=\"ds-tt\"><span class=\"ds-av\">JL</span><div><div class=\"ds-l1\"><b>Jordan Lee</b><span>0:19</span></div><div class=\"ds-text\">The intent is clear.</div></div><span class=\"ds-pill\">Approval</span></div>",
+      "css": ".ds-tt{display:grid;grid-template-columns:28px minmax(0,1fr) auto;column-gap:12px;padding:12px 8px;background:var(--panel,#fff);font-family:var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);color:var(--ink,#111214);transition:background-color .15s ease-out}.ds-tt:hover{background:var(--sunk,#f6f7f8)}.ds-av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;font-weight:700;color:var(--k-approval,#1f7a46);background:var(--k-approval-bg,#e6f3ec)}.ds-l1{display:flex;gap:8px;align-items:baseline;font-size:13px}.ds-l1 span{font-size:12px;color:var(--ink-3,#74787f);font-variant-numeric:tabular-nums}.ds-text{font-size:15px;line-height:1.45;margin-top:2px}.ds-pill{align-self:start;height:22px;padding:0 8px;border-radius:999px;display:inline-flex;align-items:center;font-size:12px;font-weight:500;color:var(--k-approval,#1f7a46);background:var(--k-approval-bg,#e6f3ec)}"
+    },
+    {
+      "name": "Toolbar Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Framed-page toolbar: wordmark and pill tabs; no Settings.",
+      "html": "<header class=\"ds-bar\"><span class=\"ds-word\">Critbot</span><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Team crits</a><a href=\"#\">Libraries</a><a href=\"#\">Roster</a></nav></header>",
+      "css": ".ds-bar{display:flex;align-items:center;gap:8px 32px;min-height:56px;padding:8px 24px;background:var(--panel,#fff);border-bottom:1px solid var(--border,#e3e5e9);font-family:var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif)}.ds-word{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.01em;color:var(--ink,#111214)}.ds-word::before{content:'';width:14px;height:14px;border-radius:3px;background:var(--ink,#111214)}.ds-nav{display:flex;gap:4px;font-size:13px}.ds-nav a{color:var(--ink-2,#565a61);padding:6px 10px;border-radius:6px;text-decoration:none;transition:background-color .15s ease-out,color .15s ease-out}.ds-nav a:hover{color:var(--ink,#111214);background:var(--sunk,#f6f7f8)}.ds-nav a[aria-current=page]{color:var(--ink,#111214);background:var(--sunk,#f6f7f8);font-weight:700}.ds-nav a:focus-visible{outline:2px solid var(--k-suggestion,#1f56c2);outline-offset:2px}"
+    },
+    {
+      "name": "Room Top Bar",
+      "kind": "custom",
+      "refersTo": "state-pill",
+      "description": "Crit room top bar: wordmark home, title, recording state pill, timer.",
+      "html": "<header class=\"ds-top\"><span class=\"ds-word\">Critbot</span><span class=\"ds-sep\">/</span><b class=\"ds-title\">Checkout redesign</b><span class=\"ds-state\">Sample crit</span><span class=\"ds-state on\">Recording</span><span class=\"ds-timer\">4:12</span></header>",
+      "css": ".ds-top{display:flex;align-items:center;gap:10px;padding:8px 20px;min-height:56px;background:var(--panel,#fff);border-bottom:1px solid var(--border,#e3e5e9);font-family:var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);color:var(--ink,#111214)}.ds-word{font-weight:700;font-size:15px;margin-right:10px}.ds-sep{color:var(--line,#8d9199)}.ds-title{font-size:15px;letter-spacing:-.01em}.ds-state{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:700;color:var(--ink-2,#565a61);background:var(--sunk,#f6f7f8);box-shadow:inset 0 0 0 1px var(--border,#e3e5e9)}.ds-state.on{color:var(--red,#d52b1e);background:var(--red-tint,#fbe9e7);box-shadow:none}.ds-state.on::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.ds-timer{font-weight:700;font-size:13px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Heads-up Display",
+      "kind": "custom",
+      "refersTo": "hud-lights",
+      "description": "Stacked traffic lights at rest; each criterion's name and read slide out beside its light when opened. No suggestions.",
+      "html": "<div class=\"ds-stage\"><span class=\"ds-hud\"><span class=\"r m\"><i></i><s><b>Design intent stated</b><em>Intent framed early</em></s></span><span class=\"r m\"><i></i><s><b>High engagement</b><em>7 participants</em></s></span><span class=\"r\"><i></i><s><b>Evidence-based discussion</b><em>No references yet</em></s></span><span class=\"r m\"><i></i><s><b>Actionable feedback</b><em>2 suggestions</em></s></span></span></div>",
+      "css": ".ds-stage{background:var(--sunk,#f6f7f8);padding:12px;border-radius:10px;font-family:var(--font,'Helvetica Neue',Helvetica,Arial,sans-serif)}.ds-hud{display:inline-flex;flex-direction:column;gap:8px;padding:8px 12px 8px 8px;border-radius:10px;background:var(--panel,#fff);border:1px solid var(--border,#e3e5e9);box-shadow:0 8px 24px rgb(0 0 0/.14);font-size:12px}.ds-hud .r{display:flex;align-items:center;height:15px}.ds-hud i{width:9px;height:9px;border-radius:50%;background:#b7791f;flex:none}.ds-hud .r.m i{background:#23874c}.ds-hud s{text-decoration:none;display:flex;gap:6px;margin-left:8px;white-space:nowrap}.ds-hud b{font-weight:500;color:var(--ink-2,#565a61)}.ds-hud .r.m b{font-weight:700;color:var(--ink,#111214)}.ds-hud em{font-style:normal;color:var(--ink-3,#74787f)}"
+    },
+    {
+      "name": "Name Chips",
+      "kind": "chip",
+      "refersTo": "name-chip",
+      "description": "Confirm who a shared-room voice is; the likely guess is outlined in ink.",
+      "html": "<div class=\"ds-attr\"><span>Who is this voice in Studio 4B? Critbot thinks Priya (likely).</span><button class=\"ds-chip likely\">Priya</button><button class=\"ds-chip\">Marcus</button><button class=\"ds-chip\">Ana</button></div>",
+      "css": ".ds-attr{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-radius:8px;background:var(--sunk,#f6f7f8);font-family:var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif)}.ds-attr span{flex-basis:100%;font-size:12px;color:var(--ink-2,#565a61)}.ds-chip{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--border,#e3e5e9);background:var(--panel,#fff);font:500 12px/1 var(--font, 'Helvetica Neue', Helvetica, Arial, sans-serif);color:var(--ink,#111214);cursor:pointer}.ds-chip:hover{border-color:var(--line,#8d9199)}.ds-chip.likely{border-color:var(--ink,#111214);font-weight:700}.ds-chip:focus-visible{outline:2px solid var(--k-suggestion,#1f56c2);outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Instrument Panel",
+    "overview": "**Creative North Star: \"The Quiet Instrument Panel\"**\n\nCritbot is a utility that sits beside a design critique, never in front of it. The system reads as a calm Swiss product: one Helvetica Neue grotesk carrying all hierarchy through weight and size, white surfaces with 1px hairlines, and a soft grey ground. Inside any surface, content is divided by hairline rows rather than further boxes. Density is moderate and even, sized for a glance from a second window and still legible in a wide shared view.\n\nTwo shapes of screen share that material. The crit room is modelled on a video call: a full-viewport frame with a slim top bar, the design under critique on a stage, Critbot's read of the crit in a right side panel, and recording centred in a bottom control bar. The stage belongs to the design; Critbot's live read shrinks to a pill of traffic lights in the stage's corner. Team crits, Libraries and Roster are framed pages: a white toolbar with pill tabs, a page head, and white rounded panels stacked on the grey ground.\n\nColour is almost entirely neutral. The five comment kinds each own a soft tinted pill, and that tint family is the only chromatic texture on the page. Red is a signal, not a brand colour: it marks recording and nothing else. Dark mode follows the operating system and keeps every role, swapping the grey ground for near-black and the surfaces for a slightly raised charcoal. An earlier ledger version, hairline rules on bare white with no panels, was rejected by the owner as reading \"less like a digital product and more like a ledger\"; panels, rounded controls and pills are the correction and are load-bearing.",
+    "keyCharacteristics": [
+      "One grotesk (Helvetica Neue), hierarchy from weight 700 against 400 and five sizes.",
+      "White surfaces with 1px hairlines on a soft grey ground; hairline rows inside.",
+      "Rounded controls (6px); pills (999px) for tabs' state, kinds, counts, recording state and Start/Stop.",
+      "Comment kinds as tinted pills that always carry their word.",
+      "Red reserved for recording.",
+      "The crit room is a call: stage, side panel, bottom control bar; shadows only on what floats over the stage.",
+      "Dark follows the OS, with an explicit `data-theme` override."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means Recording Rule",
+        "body": "Red appears only on the Start/Stop control and the recording state pill. Errors, destructive actions and emphasis use something else.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Beside The Tint Rule",
+        "body": "A tint never stands alone: every kind pill prints its word, every avatar sits beside a name, every met check sits beside its label, every speaking ring carries its badge. The resting HUD pill is the one place lights appear without words: its accessible label carries the count, and one click gives every light its criterion. A stage pin's colour is backed by its number, the matching transcript row's kind pill and its accessible label. Colour is never the only carrier of meaning.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every timestamp, timer, count and score uses tabular numerals so columns of numbers hold still while the crit updates.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Panel Rule",
+        "body": "Panels, the side panel, the top bar and the control bar separate by tone and a hairline, never by a drop shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Over The Stage Rule",
+        "body": "A shadow means \"this floats over the design\". Nothing that sits on the ground or in the side panel takes one beyond the control contact and segment lift.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put every work area on a framed page in a white panel (10px radius, 1px hairline) on the grey ground, headed by a bold Section-size label.",
+      "Do divide content inside a surface with 1px hairline rows and sunk-grey hover.",
+      "Do use 6px corners for controls and full pills for status, kind, count and recording labels.",
+      "Do print the kind word inside every kind pill and keep a name beside every avatar.",
+      "Do use tabular numerals for times, counts and scores.",
+      "Do keep dark mode on the OS setting through the same custom properties, with `data-theme` as the override.",
+      "Do use the 2px suggestion-blue outline for keyboard focus.",
+      "Do keep the crit room's top bar to wordmark, title, state and timer, and its recording control centred in the bottom bar.",
+      "Do keep Critbot's live read small on the stage (a pill of lights, a condensed card on demand) and give the stage to the design.",
+      "Do label anything in the sample crit as sample or generated."
+    ],
+    "donts": [
+      "Don't use red for anything except recording state.",
+      "Don't strip panels back to bare hairline rules on white; that is the rejected ledger version.",
+      "Don't add drop shadows to panels, bars or the side panel; shadows are only for what floats over the stage.",
+      "Don't add a second typeface or uppercase tracked labels; hierarchy is weight and size in one grotesk.",
+      "Don't nest panels inside panels; use a sunk well or hairline rows.",
+      "Don't let a tint carry meaning without its word.",
+      "Don't put navigation or settings in the crit room; the wordmark goes home."
+    ]
+  }
+}

@@ -7,36 +7,57 @@
      (M4 record.json) and renders the action-item queue, with the M7 role/weight
      provenance when present. It cannot capture audio — that's the desktop app. -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
-  :root { font-family: Inter, -apple-system, system-ui, sans-serif; }
-  body { margin: 0; padding: 12px; color: #1a1a1a; }
-  header { margin-bottom: 8px; }
-  h1 { font-size: 13px; margin: 0; }
-  .sub { font-size: 11px; color: #888; margin-top: 2px; }
-  .score { font-size: 11px; color: #2e7d57; margin-top: 2px; }
-  .loadbar { display: flex; align-items: center; gap: 8px; margin: 8px 0 12px; }
-  .loadbar label { font-size: 11px; color: #2c6cd6; cursor: pointer; text-decoration: underline; }
-  .loadbar input { display: none; }
-  .relnotes { font-size: 11px; color: #555; background: #f6f7f9; padding: 8px; border-radius: 4px; margin-bottom: 12px; }
-  .item { border: 1px solid #e6e6e6; border-radius: 8px; padding: 10px; margin-bottom: 8px; }
-  .item.done { opacity: 0.5; }
-  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-bottom: 6px; }
-  .tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f0f0f0; color: #555; }
-  .tag.concern { background: #fdecec; color: #c0392b; }
-  .tag.suggestion { background: #eef4fd; color: #2c6cd6; }
-  .tag.decision { background: #fff4e0; color: #b06a14; }
-  .tag.role { background: #efeaff; color: #6a4bb0; }
-  .tag.wt { background: #eaf3ff; color: #2c6cd6; }
-  .tag.protect { background: #e7f6ee; color: #2e7d57; }
-  .content { font-size: 12px; line-height: 1.4; margin: 4px 0 8px; }
-  .meta { font-size: 10px; color: #999; }
-  .actions { display: flex; gap: 6px; margin-top: 8px; }
-  button { font-size: 11px; padding: 4px 8px; border: 1px solid #d0d0d0; border-radius: 6px; background: #fff; cursor: pointer; }
-  button.primary { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
-  #empty { font-size: 12px; color: #999; padding: 20px 0; text-align: center; }
+  /* Same system as the web app (core/live/critbot.css), inlined because a plugin UI is one file. */
+  :root {
+    --paper: #ffffff; --ink: #111214; --ink-2: #565a61; --ink-3: #74787f;
+    --rule: #e3e5e9; --line: #8d9199; --hover: #f6f7f8;
+    --k-approval: #1f7a46; --k-suggestion: #1f56c2; --k-concern: #a84a00; --k-question: #6a3fb5; --k-decision: #111214; --k-other: #565a61;
+    --k-approval-bg: #e6f3ec; --k-suggestion-bg: #e8eefb; --k-concern-bg: #fbeee2; --k-question-bg: #f0eafa; --k-decision-bg: #eef0f2; --k-other-bg: #eef0f2;
+    --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  }
+  html.figma-dark {
+    --paper: #1e1e1e; --ink: #eceef1; --ink-2: #a6abb3; --ink-3: #8a8f97;
+    --rule: #2a2d32; --line: #666b73; --hover: #2a2d32;
+    --k-approval: #5fd197; --k-suggestion: #8cb1ff; --k-concern: #ffad66; --k-question: #c2a1ff; --k-decision: #eceef1; --k-other: #b3b8bf;
+    --k-approval-bg: #15301f; --k-suggestion-bg: #17233d; --k-concern-bg: #3a2413; --k-question-bg: #2a1f40; --k-decision-bg: #2a2d32; --k-other-bg: #2a2d32;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px; background: var(--paper); color: var(--ink); font: 400 12px/1.45 var(--font); -webkit-font-smoothing: antialiased; accent-color: var(--ink); }
+  ::selection { background: var(--ink); color: var(--paper); }
+  :focus-visible { outline: 2px solid var(--k-suggestion); outline-offset: 2px; }
+  header { border-bottom: 1px solid var(--rule); padding-bottom: 12px; }
+  h1 { font-size: 18px; line-height: 1.2; letter-spacing: -0.01em; font-weight: 700; margin: 0; }
+  .sub { font-size: 11px; color: var(--ink-2); margin-top: 4px; }
+  .score { font-size: 11px; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .loadbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .loadbar input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .loadbar label { font-size: 11px; height: 26px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
+  .loadbar label:hover { background: var(--hover); }
+  .loadbar input:focus-visible + label { outline: 2px solid var(--k-suggestion); outline-offset: 2px; }
+  .relnotes { font-size: 11px; color: var(--ink-2); line-height: 1.5; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .item { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+  .item.done .content, .item.done .row { opacity: .5; }
+  .item.done .content { text-decoration: line-through; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-bottom: 6px; font-size: 11px; color: var(--ink-2); }
+  .tag.type { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; font-weight: 500; text-transform: capitalize; color: var(--k-other); background: var(--k-other-bg); }
+  .tag.type.concern { color: var(--k-concern); background: var(--k-concern-bg); }
+  .tag.type.suggestion { color: var(--k-suggestion); background: var(--k-suggestion-bg); }
+  .tag.type.approval { color: var(--k-approval); background: var(--k-approval-bg); }
+  .tag.type.question { color: var(--k-question); background: var(--k-question-bg); }
+  .tag.type.decision { color: var(--k-decision); background: var(--k-decision-bg); }
+  .tag.strong { color: var(--ink); font-weight: 700; }
+  .content { font-size: 13px; line-height: 1.45; margin: 0 0 6px; }
+  .meta { font-size: 11px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; }
+  button { font: inherit; font-size: 11px; font-weight: 500; height: 26px; padding: 0 10px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); cursor: pointer; }
+  button:hover { background: var(--hover); }
+  button.primary { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
+  #empty { font-size: 12px; color: var(--ink-3); padding: 16px 0; }
 </style>
 </head>
 <body>
@@ -46,9 +67,9 @@
     <div class="score" id="score"></div>
   </header>
   <div class="loadbar">
-    <label for="file">Load crit record (.json)…</label>
+    <span class="sub" id="count" style="margin:0"></span>
     <input type="file" id="file" accept=".json,application/json" />
-    <span class="sub" id="count"></span>
+    <label for="file">Load crit record</label>
   </div>
   <div class="relnotes" id="relnotes" style="display:none"></div>
   <div id="queue"></div>
@@ -66,8 +87,6 @@
     $("title").textContent = meta.title || "Crit review";
     const sub = [];
     if (meta.library) sub.push("Library: " + meta.library);
-    if ((meta.invited || []).length) sub.push(meta.invited.length + " invited");
-    if ((meta.speakers || []).length) sub.push(meta.speakers.length + " spoke");
     $("sub").textContent = sub.join(" · ");
     const sc = rec.scorecard || [];
     $("score").textContent = sc.length ? "Quality: " + sc.filter((s) => s.met).length + "/" + sc.length + " met" : "";
@@ -84,16 +103,16 @@
     items.forEach((item) => {
       const el = document.createElement("div");
       el.className = "item" + (item.status === "resolved" ? " done" : "");
-      const tags = [badge(item.type, item.type)];
+      const tags = [badge(item.type, "type " + item.type)];
       if (item.rubricTag) tags.push(badge(item.rubricTag));
       if (item.scope && item.scope.length) tags.push(badge(item.scope.join(", ")));
       const p = item.provenance;
       if (p && p.relationship && p.relationship !== "unknown") {
-        tags.push(badge(p.role || p.relationship, "role"));
-        if (item.weight != null) tags.push(badge("×" + item.weight, "wt"));
-        if (item.promotedToDecision) tags.push(badge("decision", "decision"));
+        tags.push(badge(p.role || p.relationship));
+        if (item.weight != null) tags.push(badge("×" + item.weight));
+        if (item.promotedToDecision) tags.push(badge("Decision", "strong"));
       }
-      if ((item.flags || []).indexOf("junior-point-protect") !== -1) tags.push(badge("protect", "protect"));
+      if ((item.flags || []).indexOf("junior-point-protect") !== -1) tags.push(badge("Protect", "strong"));
       const a = item.transcriptAnchor || {};
       const anchor = (a.speaker || "") + (a.t ? " · " + a.t : "");
       el.innerHTML =

@@ -28,9 +28,9 @@ const SEVERITY = (trigger) => (PRIORITY[trigger] >= 80 ? "high" : PRIORITY[trigg
 
 // built-in nudge text for run-level cues a library may not define
 const BUILTIN = {
-  "low-engagement": { nudge: "Engagement is thin — invite a quieter participant in.", kind: "reminder" },
-  "no-design-intent-stated": { nudge: "Design intent hasn't been stated — prompt the presenter to frame it.", kind: "reminder" },
-  "off-rubric": { nudge: "Discussion is drifting off the active lens — steer it back.", kind: "suggestion" }
+  "low-engagement": { nudge: "Engagement is thin. Invite a quieter participant in.", kind: "reminder" },
+  "no-design-intent-stated": { nudge: "Design intent hasn't been stated. Ask the presenter to frame it.", kind: "reminder" },
+  "off-rubric": { nudge: "Discussion is drifting off the active library. Steer it back.", kind: "suggestion" }
 };
 
 function cueText(trigger, library) {
@@ -62,6 +62,9 @@ function run(utterances, library, opts = {}) {
     if (isIntentStatement(u)) intentStated = true;
   });
 
+  // Once intent is stated, a per-comment "state your intent" cue is resolved.
+  if (intentStated) cues.delete("no-design-intent-stated");
+
   // 2) run-level: intent not stated within the intro window
   if (!intentStated && utterances.length >= introWindow && hasCue(library, "no-design-intent-stated")) {
     note("no-design-intent-stated", utterances[Math.min(introWindow, utterances.length) - 1].t);
@@ -86,8 +89,10 @@ function hasCue(library, trigger) {
   return (library.coachingCues || []).some((c) => c.trigger === trigger) || !!BUILTIN[trigger];
 }
 // a "design intent" statement: explicit intent framing (used to suppress the reminder)
+// Same rule the scorecard uses (lens.js "design-intent-stated"), so the coach
+// never asks for intent the scorecard already counts as stated.
 function isIntentStatement(u) {
-  return /\b(the intent|design intent|the problem we'?re solving|the goal is|this is for)\b/i.test(u.text || "");
+  return /\b(intent|trying to|goal|the problem|we wanted)\b/i.test(u.text || "");
 }
 
 const api = { run, PRIORITY, SEVERITY };

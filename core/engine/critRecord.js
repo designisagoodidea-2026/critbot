@@ -47,6 +47,7 @@ function buildRecord(session) {
       startedAt: (session.meta && session.meta.startedAt) || null,
       endedAt: (session.meta && session.meta.endedAt) || new Date().toISOString(),
       invited: (session.meta && session.meta.invited) || [], // M6: calendar attendees (M7 roster seam)
+      design: (session.meta && session.meta.design) || null, // the design shown on stage (Figma link)
       speakers                                               // who actually spoke (from diarization)
     },
     scorecard: session.scorecard || [],
